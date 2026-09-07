@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#090d19">
+  <meta name="description" content="A source-derived modular website constructor for casino, sportsbook and editorial templates.">
+  <link rel="canonical" href="https://website.blocks.sapio.ink/">
+  <link rel="stylesheet" href="styles.css">
+  <title>Website blocks · Constructor preview</title>
+</head>
+<body>
+  <a class="skip-link" href="#library">Skip to the constructor library</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Website blocks home"><span class="brand-mark">S</span><span>WEBSITE<b>.BLOCKS</b></span></a>
+    <nav aria-label="Page navigation"><a href="#library">Library</a><a href="#assembly">Assembly</a><a href="#sources">Sources</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Sapio internal · website constructor</p>
+      <h1 id="page-title">Build pages from <em>real blocks.</em></h1>
+      <p class="lede">This is a visual catalogue of the reusable components identified across the supplied casino, sportsbook, review and editorial templates. Each preview shows the structure and data shape of one named constructor component—not a crop, an embedded source page or a generic placeholder.</p>
+      <div class="hero-actions"><a class="button button-primary" href="#library">Browse block library ↓</a><a class="button button-secondary" href="#assembly">See assembly rules</a></div>
+      <dl class="hero-stats"><div><dt id="block-count">57</dt><dd>canonical blocks</dd></div><div><dt>12</dt><dd>page-type families</dd></div><div><dt>27</dt><dd>analysed source pages</dd></div></dl>
+    </section>
+
+    <section id="library" class="content-section" aria-labelledby="library-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / Constructor library</p><h2 id="library-title">One card = one component.</h2></div><p>Each card shows the actual structural role of the named block, its stable constructor ID and a short description. Visually identical structures are represented once as variants, not copied under several page names.</p></div>
+      <p class="construction-rule"><b>CONSTRUCTOR GRAMMAR</b><span><code>page = shell + page-type blocks + conversion blocks + compliance footer</code>. Repeating content is supplied as arrays; one-off content is supplied as a single structured object. <strong>FAQ and metrics are canonical shared blocks with page-specific variants.</strong></span></p>
+    </section>
+
+    <div id="block-groups" class="block-groups" aria-live="polite"></div>
+
+    <section id="assembly" class="content-section" aria-labelledby="assembly-title">
+      <div class="section-heading"><div><p class="eyebrow">02 / Assembly rules</p><h2 id="assembly-title">Compose, don’t copy pages.</h2></div><p>The templates identify the component patterns. The constructor uses independent block records, verified input data and one approved visual variant at a time.</p></div>
+      <div class="assembly-steps">
+        <article><span>01</span><h3>Choose page type</h3><p>Select the page family, then use only its compatible block groups.</p></article>
+        <article><span>02</span><h3>Add shell</h3><p>Start with navigation, required disclosures and the appropriate footer.</p></article>
+        <article><span>03</span><h3>Supply block data</h3><p>Populate the card’s required inputs with verified brand, offer, game and payment data.</p></article>
+        <article><span>04</span><h3>Validate before publish</h3><p>Resolve market eligibility, age treatment, licences, terms and CTA destinations.</p></article>
+      </div>
+    </section>
+
+    <section id="sources" class="content-section" aria-labelledby="sources-title">
+      <div class="section-heading"><div><p class="eyebrow">03 / Source coverage</p><h2 id="sources-title">All 27 templates inform the library.</h2></div><p>Every component keeps its template provenance. The 57 cards are canonical structures; repeated source versions are listed as supported variants within their shared component.</p></div>
+      <div id="source-list" class="source-list"></div>
+    </section>
+  </main>
+
+  <dialog id="block-dialog" class="spec-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header"><div><code id="dialog-id"></code><h2 id="dialog-title"></h2></div><form method="dialog"><button class="dialog-close" aria-label="Close block details">×</button></form></header>
+      <p id="dialog-description" class="dialog-description"></p>
+      <div id="dialog-preview" class="dialog-preview"></div>
+      <dl class="builder-spec">
+        <div><dt>Required data</dt><dd id="dialog-inputs"></dd></div>
+        <div><dt>Supported variants</dt><dd id="dialog-variants"></dd></div>
+        <div><dt>Placement rule</dt><dd id="dialog-placement" class="plain"></dd></div>
+      </dl>
+      <p id="dialog-sources" class="source-trace"></p>
+    </div>
+  </dialog>
+
+  <script>
+    const groups = [
+      { id: 'general', title: 'General building blocks', description: 'Shared shell, conversion and trust patterns used across the supplied page families.', sources: ['Casino Homepage', 'Casino Review — Midnight Neon', 'Layout A — Dense Affiliate'], blocks: [
+        ['shell.global-header', 'Global header', 'Brand, primary navigation and dominant conversion action.'],
+        ['compliance.legal-strip', '18+ and disclosure strip', 'Compact responsible-play and affiliate disclosure treatment.'],
+        ['conversion.primary-cta', 'Primary conversion action', 'One clear action with offer context and a visible terms path.'],
+        ['trust.fact-chips', 'Trust and fact chips', 'Short facts such as payout, minimum deposit, withdrawal or review date.'],
+        ['data.metrics-grid', 'Metrics grid', 'Shared four-to-six metric layout; review, game and author data are variants.'],
+        ['interaction.faq-accordion', 'FAQ accordion', 'Shared expandable answers; payment, review, game and support questions are variants.']
+      ]},
+      { id: 'casino-home', title: 'Casino lobby and brand landing', description: 'Observed in Casino Homepage, casino-page2 and casino-page3.', sources: ['Casino Homepage', 'casino-page2', 'casino-page3'], blocks: [
+        ['home.offer-hero', 'Welcome-offer hero', 'Offer-led entry with a single claim action and no-purchase context.'],
+        ['home.daily-race', 'Daily race strip', 'Time-bound prize pool, entry message and countdown treatment.'],
+        ['home.crash-feature', 'Crash-game feature', 'Featured crash game with current multiplier and play action.'],
+        ['home.category-tabs', 'Casino category rail', 'Browsable lobby categories such as Originals, Slots and Live Casino.'],
+        ['home.game-carousel', 'Game tile carousel', 'Visual game discovery with title, provider and lobby destination.'],
+        ['home.promotion-rail', 'Promotion card rail', 'Prioritised campaign cards for races, raffles and casino challenges.'],
+        ['home.live-bet-cards', 'Live-bet cards', 'Compact market cards that cross-link casino and sports action.'],
+        ['home.support-footer', 'Support and locale footer', 'Language and live-support links beside core product navigation.']
+      ]},
+      { id: 'sportsbook', title: 'Sportsbook', description: 'Observed in Casino Sportsbook (standalone).', sources: ['Casino Sportsbook (standalone)'], blocks: [
+        ['sportsbook.offer-topbar', 'Sports welcome offer', 'Betting-specific offer with a deposit path and claim action.'],
+        ['sportsbook.sport-rail', 'Sport navigation rail', 'Counted sport categories and compact live-betting entry point.'],
+        ['sportsbook.event-market-list', 'Event and market list', 'Live or upcoming fixtures with prices and selectable outcomes.'],
+        ['sportsbook.betslip', 'Bet slip', 'Persistent selected-market summary with stakes, returns and placement action.'],
+        ['sportsbook.referral-card', 'Refer-a-friend card', 'Referral incentive with the qualification beside the CTA.']
+      ]},
+      { id: 'bonus', title: 'Bonus and promotion pages', description: 'Observed in Casino Bonus Page Prototype and single-bonus-page.', sources: ['Casino Bonus Page Prototype', 'single-bonus-page'], blocks: [
+        ['bonus.listing-hero', 'Promotion listing hero', 'Page title, product filters and a concise offer promise.'],
+        ['bonus.promo-card', 'Promotion card', 'Reusable offer card with type, value, eligibility and terms route.'],
+        ['bonus.countdown-hero', 'Countdown promotion hero', 'Featured daily campaign with a live reset indicator.'],
+        ['bonus.how-it-works', 'How-it-works steps', 'Short, ordered eligibility and participation steps.'],
+        ['bonus.prize-table', 'Prize or ranking table', 'Structured prize pool, rank and reward display.']
+      ]},
+      { id: 'payments', title: 'Payments', description: 'Observed in payments page-2.', sources: ['payments page-2'], blocks: [
+        ['payments.hero-filters', 'Payment directory hero', 'Method explorer with category filter, search and updated date.'],
+        ['payments.method-cards', 'Payment method cards', 'Method cards with deposit, withdrawal and fee facts.'],
+        ['payments.method-detail', 'Payment method detail', 'Focused facts panel for one payment rail.'],
+        ['payments.security-callout', 'Deposit and withdrawal safety', 'Safety guidance positioned alongside payment facts.']
+      ]},
+      { id: 'casino-review', title: 'Casino review', description: 'Observed in Casino Review — Editorial Light, Midnight Neon and Design Systems.', sources: ['Casino Review — Editorial Light', 'Casino Review — Midnight Neon', 'Casino Review Design Systems'], blocks: [
+        ['review.dual-hero', 'Casino review hero', 'Editor rating, concise verdict, CTA pair and visual proof slot.'],
+        ['review.bonus-cards', 'Bonus and promotion cards', 'Welcome, free-spin and cashback offers in review context.'],
+        ['review.pros-cons', 'What we liked / didn’t', 'Balanced editorial assessment with positive and limiting signals.'],
+        ['review.editorial-body', 'Review body with table of contents', 'Long-form analysis, anchor navigation and contextual CTA.']
+      ]},
+      { id: 'game-review', title: 'Game review and demo', description: 'Observed in Aviator A — Neon Arcade, Aviator B — Editorial and Aviator C — Sportsbook.', sources: ['Aviator-A-Neon-Arcade', 'Aviator-B-Editorial', 'Aviator-C-Sportsbook'], blocks: [
+        ['game.review-hero', 'Game review hero', 'Game name, one-line verdict and manufacturer or category context.'],
+        ['game.demo-panel', 'Interactive demo panel', 'Demo treatment with current-round feedback and play control.'],
+        ['game.rules-steps', 'How-to-play steps', 'Short rules sequence for unfamiliar games.'],
+        ['game.casino-offers', 'Best casinos to play', 'Licensed operator offer cards for a specific game route.'],
+        ['game.related-games', 'Related game rail', 'Adjacent crash-game or game-category recommendations.']
+      ]},
+      { id: 'comparison', title: 'Comparison, calculator and ranking', description: 'Observed in Layout A, Layout B and Layout C examples.', sources: ['Layout A — Comparison Grid', 'Layout A — Dense Affiliate', 'Layout B — Comparison Tool', 'Layout B — Ranked Cards', 'Layout C — Editorial', 'Layout C — Top 3 Podium'], blocks: [
+        ['compare.field-hero', 'Comparison field hero', 'Methodology-led introduction with evaluated field and safer-play note.'],
+        ['compare.sort-filter-bar', 'Sort and filter bar', 'Comparison controls with selected items and sort direction.'],
+        ['compare.comparison-table', 'Comparison table', 'Sortable row comparison for game or operator facts.'],
+        ['rank.top-three-podium', 'Top-three podium', 'Focused first, second and third ranked selection.'],
+        ['rank.casino-card', 'Ranked casino card', 'Rank, rating, offer, availability and claim route.'],
+        ['calculator.edge-rail', 'House-edge rail', 'Game-by-game edge comparison with plain-language interpretation.']
+      ]},
+      { id: 'editorial', title: 'Editorial guides', description: 'Observed in Layout A — Dense Affiliate and Layout C — Editorial.', sources: ['Layout A — Dense Affiliate', 'Layout C — Editorial'], blocks: [
+        ['article.masthead', 'Editorial article masthead', 'Category, title, author and reading context.'],
+        ['article.sticky-toc', 'Guide table of contents', 'Scannable, persistent in-page guide navigation.'],
+        ['article.editorial-callout', 'Editorial fact callout', 'Highlighted rule, risk or conclusion inside longer copy.'],
+        ['article.related-reading', 'Related reading cards', 'Next-step editorial routes with concise reason-to-read prompts.']
+      ]},
+      { id: 'author', title: 'Author profile', description: 'Observed in About Author — Dashboard, Editorial and Gamified.', sources: ['About Author — Dashboard', 'About Author — Editorial', 'About Author — Gamified'], blocks: [
+        ['author.profile-hero', 'Author profile hero', 'Name, specialist role, location, experience and contact routes.'],
+        ['author.scoring-system', 'Author scoring system', 'Rating scale and what its numbers mean.'],
+        ['author.byline-card', 'Author byline card', 'Compact reviewer accountability block for a review or guide.']
+      ]},
+      { id: 'methodology', title: 'Rating methodology', description: 'Observed in How We Evaluate — Dashboard and Editorial.', sources: ['How We Evaluate — Dashboard', 'How We Evaluate — Editorial'], blocks: [
+        ['methodology.score-hero', 'Score methodology hero', 'Headline score, scope and clear testing standard.'],
+        ['methodology.weighted-scorecard', 'Weighted scorecard', 'Categories, visible weights and total-score logic.'],
+        ['methodology.test-pipeline', 'Testing pipeline', 'Ordered real-money testing steps behind a published review.'],
+        ['methodology.review-team', 'Review desk panel', 'Named review team and expertise disclosure.']
+      ]},
+      { id: 'safer-play', title: 'Responsible gambling and safer play', description: 'Observed in Concept A — Honest Receipt, Concept B — Safety Console and Concept C — Risk Gradient.', sources: ['Concept A — The Honest Receipt', 'Concept B — Safety Console', 'Concept C — Risk Gradient'], blocks: [
+        ['saferplay.intro', 'Responsible-play introduction', 'Entertainment-first framing and links to immediate support.'],
+        ['saferplay.limit-controls', 'Limit controls console', 'Deposit, loss and session-limit controls as explorable interface.'],
+        ['saferplay.warning-signs', 'Warning signs checklist', 'Recognisable signs that play is no longer recreational.']
+      ]}
+    ];
+
+    const html = value => String(value).replace(/[&<>"']/g, character => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[character]);
+    const spec = (kind, inputs, variants, placement) => ({ kind, inputs, variants, placement });
+    const sharedSourceVariants = {
+      'data.metrics-grid': ['Casino Review — Editorial Light', 'Casino Review — Midnight Neon', 'Casino Review Design Systems', 'Aviator-A-Neon-Arcade', 'Aviator-B-Editorial', 'Aviator-C-Sportsbook', 'About Author — Dashboard', 'About Author — Editorial', 'About Author — Gamified'],
+      'interaction.faq-accordion': ['payments page-2', 'Casino Review — Editorial Light', 'Casino Review — Midnight Neon', 'Casino Review Design Systems', 'Aviator-A-Neon-Arcade', 'Aviator-B-Editorial', 'Aviator-C-Sportsbook', 'Concept A — The Honest Receipt', 'Concept B — Safety Console', 'Concept C — Risk Gradient']
+    };
+    const specs = {
+      'shell.global-header': spec('site header', ['brand','navigation[]','actions[]'], ['compact','full navigation'], 'First content block on every page.'),
+      'compliance.legal-strip': spec('legal strip', ['ageLabel','disclosure','helpLink'], ['top strip','footer strip'], 'Required immediately before or after the global header.'),
+      'conversion.primary-cta': spec('conversion action', ['label','destination','termsLink'], ['filled','outline','inline'], 'Pair with its offer, verdict or conversion context.'),
+      'trust.fact-chips': spec('fact chips', ['facts[]','sourceNote'], ['compact','inline','stacked'], 'Immediately beside the offer, verdict or payment claim it supports.'),
+      'data.metrics-grid': spec('metrics grid', ['metrics[]','sourceNote'], ['casino facts','game stats','author proof'], 'Immediately after the review, game or author hero.'),
+      'interaction.faq-accordion': spec('FAQ accordion', ['questions[]','openItem'], ['payment','review','game','safer play'], 'After explanatory content; before the final CTA or footer.'),
+      'home.offer-hero': spec('welcome offer hero', ['offer','headline','subcopy','cta','termsLink'], ['split','full bleed','slider'], 'Opening casino-lobby block after the shell.'),
+      'home.daily-race': spec('race countdown', ['prizePool','deadline','entryRule','cta'], ['banner','card','leaderboard'], 'High in the casino lobby; only while the campaign is active.'),
+      'home.crash-feature': spec('game feature', ['game','multiplier','status','cta'], ['live','scheduled','editorial'], 'Between the lobby hero and game discovery rail.'),
+      'home.category-tabs': spec('category rail', ['categories[]','activeCategory','destination'], ['pills','sidebar','scrollable'], 'Before the filtered lobby game grid.'),
+      'home.game-carousel': spec('game carousel', ['title','games[]','destination'], ['four-up','six-up','scrollable'], 'After a lobby category or campaign block.'),
+      'home.promotion-rail': spec('promotion rail', ['campaigns[]','priority','cta'], ['three-card','featured-first','scrollable'], 'After the welcome offer; campaigns repeat from an array.'),
+      'home.live-bet-cards': spec('live markets', ['events[]','market','oddsFormat'], ['three-card','compact','live-only'], 'Casino-to-sports cross-sell; never substitute for a promotion rail.'),
+      'home.support-footer': spec('support footer', ['locale','supportLinks[]','productLinks[]','legal'], ['compact','multi-column','locale-first'], 'Final shell block on casino and sportsbook pages.'),
+      'sportsbook.offer-topbar': spec('sports offer bar', ['offer','promoCode','cta','termsLink'], ['single-line','two-line','regional'], 'Directly below the sportsbook shell.'),
+      'sportsbook.sport-rail': spec('sport navigation', ['sports[]','liveCount','activeSport'], ['left rail','horizontal','live-first'], 'Before the fixture list; sticky on desktop if space permits.'),
+      'sportsbook.event-market-list': spec('event market list', ['events[]','markets[]','oddsFormat'], ['live','pre-match','grouped'], 'Main sportsbook content; selections feed the adjacent bet slip.'),
+      'sportsbook.betslip': spec('bet slip', ['selections[]','stake','potentialReturn','cta'], ['empty','single','multiple'], 'Persistent adjacent panel on desktop; sheet on mobile.'),
+      'sportsbook.referral-card': spec('referral incentive', ['reward','qualification','code','cta'], ['inline','sidebar','full-width'], 'After sportsbook content, separate from price markets.'),
+      'bonus.listing-hero': spec('promotion directory', ['title','filters[]','description'], ['filter bar','tabbed','searchable'], 'Opening block of a bonus listing page.'),
+      'bonus.promo-card': spec('promotion card', ['type','value','eligibility','termsLink','cta'], ['welcome','free spins','cashback'], 'Repeat inside a bonus listing; one item per campaign.'),
+      'bonus.countdown-hero': spec('countdown campaign', ['headline','countdown','prizePool','cta'], ['daily','limited-time','seasonal'], 'Featured campaign directly before its rules and prize table.'),
+      'bonus.how-it-works': spec('steps', ['steps[]','eligibility'], ['three-step','four-step','numbered'], 'After the campaign promise; before rules or CTA repetition.'),
+      'bonus.prize-table': spec('prize table', ['ranks[]','rewards[]','rulesLink'], ['top three','top 50','tiered'], 'After campaign mechanics; preserve rank and payout labels.'),
+      'payments.hero-filters': spec('payment finder', ['title','filters[]','search','updatedAt'], ['directory','country-led','method-led'], 'Opening block of a payment directory.'),
+      'payments.method-cards': spec('payment cards', ['methods[]','deposit','withdrawal','fees'], ['grid','regional','featured'], 'After payment filters; each method is one repeated record.'),
+      'payments.method-detail': spec('payment detail', ['method','limits','speed','fees','availability'], ['summary','full detail','sidebar'], 'After selecting one payment method.'),
+      'payments.security-callout': spec('payment safety callout', ['headline','rules[]','helpLink'], ['warning','neutral','verified'], 'Beside payment facts or immediately after the method detail.'),
+      'review.dual-hero': spec('review hero', ['operator','rating','verdict','ctas[]','proofImage'], ['editorial light','midnight','design system'], 'Opening block of a casino review, after the shell.'),
+      'review.bonus-cards': spec('review bonuses', ['offers[]','termsLink'], ['three-card','stacked','featured'], 'After review facts, before the editorial verdict.'),
+      'review.pros-cons': spec('pros and cons', ['pros[]','cons[]','methodNote'], ['split','stacked','score-led'], 'After verified facts; keep positive and limiting claims separate.'),
+      'review.editorial-body': spec('review body', ['toc[]','sections[]','contextualCtas[]'], ['sticky toc','inline toc','narrow'], 'Main analysis block after verdict and verified facts.'),
+      'game.review-hero': spec('game hero', ['game','provider','verdict','cta','coverArt'], ['neon','editorial','sportsbook'], 'Opening block of a game review.'),
+      'game.demo-panel': spec('game demo', ['game','roundState','controls','demoLink'], ['idle','live round','result'], 'After the game hero and stats; label demo status clearly.'),
+      'game.rules-steps': spec('game rules', ['steps[]','riskNote'], ['three-step','numbered','compact'], 'After demo or game explanation.'),
+      'game.casino-offers': spec('game operator list', ['operators[]','offer','rating','cta'], ['ranked','two-up','regional'], 'After explaining the game; offers must be licensed for the target market.'),
+      'game.related-games': spec('related games', ['games[]','reason','destination'], ['card rail','list','four-up'], 'End of game review, before FAQ or responsible-play block.'),
+      'compare.field-hero': spec('comparison hero', ['title','scope','methodologyLink','saferPlayNote'], ['editorial','data-led','minimal'], 'Opening comparison and calculator pages.'),
+      'compare.sort-filter-bar': spec('comparison controls', ['filters[]','sort','selectedCount'], ['chips','dropdown','compact'], 'Immediately before the comparison table or ranked result list.'),
+      'compare.comparison-table': spec('comparison table', ['columns[]','rows[]','sort'], ['sortable','compact','scrollable'], 'Primary decision table, after filters and method context.'),
+      'rank.top-three-podium': spec('top-three podium', ['leaders[]','rankingBasis','cta'], ['podium','horizontal','compact'], 'Use only when ranking has a published basis and enough candidates.'),
+      'rank.casino-card': spec('ranked casino card', ['rank','operator','rating','offer','availability','cta'], ['full','compact','comparison row'], 'Repeat below a podium or as a standalone ranked result.'),
+      'calculator.edge-rail': spec('house-edge rail', ['games[]','edge','explanation'], ['bar chart','ranked','inline'], 'After calculator explanation; do not present edge as a promise of outcome.'),
+      'article.masthead': spec('article masthead', ['category','title','author','updatedAt','readTime'], ['guide','analysis','news'], 'Opening block of editorial pages after the shell.'),
+      'article.sticky-toc': spec('sticky table of contents', ['sections[]','activeSection'], ['sticky','inline','drawer'], 'Alongside long-form content; collapse to an inline control on mobile.'),
+      'article.editorial-callout': spec('editorial callout', ['label','claim','evidenceLink'], ['fact','warning','tip'], 'Inside an editorial section, after the evidence it summarises.'),
+      'article.related-reading': spec('related reading', ['articles[]','heading'], ['three-card','list','topic-led'], 'End of an editorial guide before the footer.'),
+      'author.profile-hero': spec('author profile', ['author','role','location','bio','links[]'], ['dashboard','editorial','gamified'], 'Opening block of an author profile page.'),
+      'author.scoring-system': spec('author scoring system', ['scale[]','criteria[]','methodologyLink'], ['scale','rubric','explainer'], 'After author credentials and before authored content.'),
+      'author.byline-card': spec('author byline', ['author','updatedAt','credentials','profileLink'], ['inline','review','guide'], 'Above or below a review or guide title.'),
+      'methodology.score-hero': spec('methodology hero', ['score','scope','testingStandard','updatedAt'], ['dashboard','editorial','evidence-led'], 'Opening block of a methodology page.'),
+      'methodology.weighted-scorecard': spec('weighted scorecard', ['categories[]','weights[]','total'], ['table','bars','compact'], 'After the methodology hero; weights must total 100%.'),
+      'methodology.test-pipeline': spec('test pipeline', ['steps[]','evidence[]','status'], ['timeline','checklist','editorial'], 'After scoring logic to show how evidence is collected.'),
+      'methodology.review-team': spec('review desk', ['members[]','roles[]','disclosure'], ['avatars','editorial','compact'], 'Near methodology ownership and accountability disclosure.'),
+      'saferplay.intro': spec('safer-play introduction', ['headline','supportLink','keyMessage'], ['receipt','console','editorial'], 'Opening block of responsible-play pages and sensitive guide sections.'),
+      'saferplay.limit-controls': spec('limit controls', ['limitTypes[]','currentValues','supportLink'], ['console','settings','guided'], 'After safer-play introduction; always show a support route.'),
+      'saferplay.warning-signs': spec('warning signs', ['signs[]','supportLink','actionLabel'], ['checklist','risk gradient','receipt'], 'After limit controls; immediately before confidential help options.')
+    };
+    const profile = block => specs[block.id] || spec('unclassified', ['title'], ['default'], 'Review this block before using it in a page.');
+
+    const preview = (block, size) => {
+      const classes = `preview ${size} pc`;
+      const component = (name, body) => `<div class="${classes} ${name}">${body}</div>`;
+      const cells = (values, className = 'pc-cells') => `<div class="${className}">${values.map(value => `<span>${value}</span>`).join('')}</div>`;
+      const action = label => `<b class="pc-action">${label}</b>`;
+      switch (block.id) {
+        case 'shell.global-header': return component('pc-header', `<div class="pc-top"><b>BRAND</b><span>18+ · Help</span></div><div class="pc-nav"><i></i><span>Casino</span><span>Sports</span><span>Bonuses</span>${action('Join')}</div>`);
+        case 'compliance.legal-strip': return component('pc-legal', `<b>18+</b><span>Gamble responsibly · BeGambleAware</span><i>Support ↗</i>`);
+        case 'conversion.primary-cta': return component('pc-primary-cta', `<small>OFFER CONTEXT · TERMS</small><strong>Claim your bonus</strong>${action('Claim bonus')}</div>`);
+        case 'trust.fact-chips': return component('pc-chip-row', cells(['Licensed','Fast payout','€10 min.','Updated today'], 'pc-pills'));
+        case 'data.metrics-grid': return component('pc-metrics', cells(['97.2%<small>RTP</small>','4.8/5<small>Score</small>','1–3 d<small>Payout</small>','1,200<small>Games</small>']));
+        case 'interaction.faq-accordion': return component('pc-faq', `<b>Frequently asked questions</b><div>Is this available in my market?<i>+</i></div><div>How are the facts verified?<i>+</i></div><div>Where can I get help?<i>+</i></div>`);
+        case 'home.offer-hero': return component('pc-offer-hero', `<div><small>WELCOME OFFER</small><strong>250,000 coins + 25 sweeps</strong><p>Clear value, terms context and one action.</p>${action('Claim bonus')}</div><aside>Offer art</aside>`);
+        case 'home.daily-race': return component('pc-daily-race', `<div><small>DAILY RACE</small><strong>€100,000 prize pool</strong><p>Race ends in</p></div><div class="pc-countdown"><b>04</b><b>12</b><b>38</b></div>${action('Join race')}`);
+        case 'home.crash-feature': return component('pc-crash', `<div><small>LIVE CRASH</small><strong>2.41×</strong><p>Next round is live</p>${action('Play now')}</div><div class="pc-chart"><i></i><span>Multiplier</span></div>`);
+        case 'home.category-tabs': return component('pc-category-rail', `<div class="pc-tabs"><b>Lobby</b><span>Originals</span><span>Slots</span><span>Live casino</span></div><div class="pc-mini-tiles"><i></i><i></i><i></i><i></i></div>`);
+        case 'home.game-carousel': return component('pc-game-carousel', `<header><b>Casino originals</b><span>View all →</span></header><div class="pc-game-tiles"><i>Dice<small>Original</small></i><i>Crash<small>Live</small></i><i>Plinko<small>Original</small></i><i>Mines<small>Original</small></i></div>`);
+        case 'home.promotion-rail': return component('pc-promotion-rail', `<header><b>Featured promotions</b><span>All offers →</span></header><div class="pc-campaigns"><article><small>RACE</small><b>€100k daily</b>${action('Join')}</article><article><small>RAFFLE</small><b>Win free spins</b>${action('Enter')}</article><article><small>CHALLENGE</small><b>Play & earn</b>${action('View')}</article></div>`);
+        case 'home.live-bet-cards': return component('pc-live-bets', `<header><b>Live now</b><span>Sports →</span></header><div class="pc-bet-cards"><article><small>LIVE · 62′</small><b>Rangers 1 — 0 United</b>${cells(['1 1.92','X 3.10','2 4.20'], 'pc-odds')}</article><article><small>LIVE · Set 2</small><b>Lopez — Novak</b>${cells(['1 2.05','2 1.78'], 'pc-odds')}</article></div>`);
+        case 'home.support-footer': return component('pc-support-footer', `<div class="pc-support-line"><b>◎ English</b><span>◌ Live support</span><span>18+ Play responsibly</span></div><div class="pc-footer-columns"><b>Casino<small>Slots · Live · Promotions</small></b><b>Sports<small>Live · Fixtures · Bet slip</small></b><b>Help<small>Payments · Safety · Contact</small></b></div>`);
+        case 'sportsbook.offer-topbar': return component('pc-sports-offer', `<small>SPORTS WELCOME OFFER</small><b>100% up to €100</b><span>Code: BET100</span>${action('Bet now')}`);
+        case 'sportsbook.sport-rail': return component('pc-sport-rail', `<header><b>Sports</b><span>Live 12</span></header><div>⚽ Football <i>48</i></div><div>🎾 Tennis <i>16</i></div><div>🏀 Basketball <i>9</i></div><div>🏒 Ice hockey <i>4</i></div>`);
+        case 'sportsbook.event-market-list': return component('pc-market-list', `<header><b>Live fixtures</b><span>Markets</span></header><article><small>62′ · Football</small><b>Rangers 1 — 0 United</b>${cells(['1 1.92','X 3.10','2 4.20'], 'pc-odds')}</article><article><small>Set 2 · Tennis</small><b>Lopez — Novak</b>${cells(['1 2.05','2 1.78'], 'pc-odds')}</article>`);
+        case 'sportsbook.betslip': return component('pc-betslip', `<header><b>Bet slip</b><span>2 selections</span></header><div>Rangers to win <b>1.92</b></div><div>Lopez to win <b>2.05</b></div><label>Stake <b>€10</b></label><p>Potential return <b>€39.36</b></p>${action('Place bet')}`);
+        case 'sportsbook.referral-card': return component('pc-referral', `<small>REFER A FRIEND</small><strong>Give €10 · Get €10</strong><p>Friend joins and places a qualifying bet.</p><div><b>1</b> Invite <b>2</b> Reward</div>${action('Invite friend')}`);
+        case 'bonus.listing-hero': return component('pc-bonus-listing', `<div><small>CASINO PROMOTIONS</small><strong>Every bonus, clearly explained.</strong></div><div class="pc-filter"><span>All offers</span><span>Welcome</span><span>Free spins</span><i>⌕ Search</i></div>`);
+        case 'bonus.promo-card': return component('pc-promo-card', `<small>WELCOME BONUS</small><strong>100% up to €500</strong><p>+ 100 free spins · T&Cs apply</p><footer><span>18+ · Eligible markets</span>${action('Get bonus')}</footer>`);
+        case 'bonus.countdown-hero': return component('pc-countdown-hero', `<div><small>ENDS TONIGHT</small><strong>Daily race: €100k</strong><p>New prize pool every 24 hours.</p>${action('Opt in')}</div><div class="pc-digits"><b>04</b><b>12</b><b>38</b><small>HRS&nbsp;&nbsp;&nbsp;MIN&nbsp;&nbsp;&nbsp;SEC</small></div>`);
+        case 'bonus.how-it-works': return component('pc-steps', `<header><b>How it works</b><span>Terms ↗</span></header><div><b>01</b><span>Opt in to the campaign</span></div><div><b>02</b><span>Play eligible games</span></div><div><b>03</b><span>Receive your reward</span></div>`);
+        case 'bonus.prize-table': return component('pc-prize-table', `<header><span>RANK</span><span>PRIZE</span><span>POINTS</span></header><div><b>1</b><b>€25,000</b><span>Top score</span></div><div><b>2</b><b>€15,000</b><span>Top score</span></div><div><b>3</b><b>€10,000</b><span>Top score</span></div>`);
+        case 'payments.hero-filters': return component('pc-payment-finder', `<div><small>PAYMENT METHODS</small><strong>Find a payment method</strong></div><div class="pc-search">⌕ Search methods</div><div class="pc-tabs"><b>All</b><span>Cards</span><span>Wallets</span><span>Crypto</span></div>`);
+        case 'payments.method-cards': return component('pc-payment-cards', `<article><b>VISA</b><span>Instant deposit</span><small>Fees: €0 · Payout: 1–3d</small></article><article><b>eWallet</b><span>Fast payout</span><small>Fees: €0 · Payout: 0–24h</small></article><article><b>Bank</b><span>High limits</span><small>Fees: €0 · Payout: 1–3d</small></article>`);
+        case 'payments.method-detail': return component('pc-payment-detail', `<header><b>eWallet</b><span>Available</span></header><div><span>Deposit</span><b>Instant · €10–€5,000</b></div><div><span>Withdrawal</span><b>0–24 hours</b></div><div><span>Fees</span><b>None listed</b></div>`);
+        case 'payments.security-callout': return component('pc-payment-safety', `<b>⌁ Deposit and withdrawal safety</b><p>Use an account in your own name. Check fees and verification before you deposit.</p><span>Read payment safety →</span>`);
+        case 'review.dual-hero': return component('pc-review-hero', `<div><small>EDITOR RATING · 4.8/5</small><strong>Casino name review</strong><p>A clear verdict: who this casino suits and why.</p>${action('Visit casino')} <i>Read review</i></div><aside>Casino<br>proof image</aside>`);
+        case 'review.bonus-cards': return component('pc-review-bonuses', `<header><b>Bonuses & promotions</b><span>Terms checked</span></header><article><small>WELCOME</small><b>Up to €500</b><span>Wagering · expiry</span></article><article><small>FREE SPINS</small><b>100 spins</b><span>Eligible games</span></article><article><small>CASHBACK</small><b>10% weekly</b><span>Limits apply</span></article>`);
+        case 'review.pros-cons': return component('pc-pros-cons', `<section><b>✓ What we liked</b><span>Fast e-wallet payouts</span><span>Clear bonus terms</span></section><section><b>× Keep in mind</b><span>Limited live tables</span><span>Market availability varies</span></section>`);
+        case 'review.editorial-body': return component('pc-review-body', `<aside><b>ON THIS PAGE</b><span>Verdict</span><span>Games</span><span>Payments</span><span>FAQ</span></aside><article><small>EDITORIAL REVIEW</small><strong>What we found</strong><p>Evidence-led analysis with contextual conversion only where useful.</p><i>Licensed and market checked</i></article>`);
+        case 'game.review-hero': return component('pc-game-hero', `<div><small>CRASH GAME · PROVIDER</small><strong>Aviator review</strong><p>Fast rounds, clear risk and demo availability.</p>${action('Play demo')}</div><aside><b>2.41×</b><span>Game art</span></aside>`);
+        case 'game.demo-panel': return component('pc-game-demo', `<header><b>Demo mode</b><span>Round live</span></header><div class="pc-demo-stage"><b>2.41×</b><i>↗</i></div><footer><span>Stake €1</span><span>Auto cash-out 2.00×</span>${action('Play round')}</footer>`);
+        case 'game.rules-steps': return component('pc-game-rules', `<header><b>How to play</b><span>Risk note</span></header><div><b>1</b> Set your stake</div><div><b>2</b> Watch multiplier rise</div><div><b>3</b> Cash out before it ends</div>`);
+        case 'game.casino-offers': return component('pc-game-offers', `<header><b>Best casinos for this game</b><span>Licensed markets</span></header><article><b>1</b><span>Casino One <small>4.8 · €500 welcome</small></span>${action('Play')}</article><article><b>2</b><span>Casino Two <small>4.6 · 100 free spins</small></span>${action('View')}</article>`);
+        case 'game.related-games': return component('pc-related-games', `<header><b>Related crash games</b><span>See all →</span></header><div><i>Rocket<small>2.0×</small></i><i>JetX<small>Live</small></i><i>Spaceman<small>Demo</small></i></div>`);
+        case 'compare.field-hero': return component('pc-comparison-hero', `<small>COMPARISON METHOD</small><strong>Compare licensed casinos</strong><p>Scored on payout, safety, games and value.</p><div><b>✓ Market checked</b><b>Methodology ↗</b></div>`);
+        case 'compare.sort-filter-bar': return component('pc-filter-bar', `<span>12 casinos</span><b>All markets</b><b>Fast payouts</b><b>Welcome offer</b><i>Sort: Rating ↓</i>`);
+        case 'compare.comparison-table': return component('pc-comparison-table', `<header><span>CASINO</span><span>RATING</span><span>PAYOUT</span><span>OFFER</span></header><div><b>Casino One</b><span>4.8</span><span>0–24h</span><span>€500</span></div><div><b>Casino Two</b><span>4.6</span><span>1–3d</span><span>100 spins</span></div><div><b>Casino Three</b><span>4.5</span><span>1d</span><span>€300</span></div>`);
+        case 'rank.top-three-podium': return component('pc-podium', `<article><small>2</small><b>Casino Two</b><span>4.6</span></article><article><small>1</small><b>Casino One</b><span>4.8</span></article><article><small>3</small><b>Casino Three</b><span>4.5</span></article>`);
+        case 'rank.casino-card': return component('pc-rank-card', `<b class="pc-rank">#1</b><div><strong>Casino One</strong><span>4.8/5 · Licensed</span></div><div><b>€500</b><span>Welcome offer</span></div>${action('Visit')}`);
+        case 'calculator.edge-rail': return component('pc-edge-rail', `<header><b>House edge by game</b><span>Lower is better</span></header><div><span>Blackjack</span><i style="--edge:18%"></i><b>0.5%</b></div><div><span>Roulette</span><i style="--edge:46%"></i><b>2.7%</b></div><div><span>Slots</span><i style="--edge:74%"></i><b>4.5%</b></div>`);
+        case 'article.masthead': return component('pc-masthead', `<small>GUIDE · UPDATED TODAY</small><strong>How to choose an online casino</strong><p>By Author Name · 8 min read</p>`);
+        case 'article.sticky-toc': return component('pc-toc', `<small>ON THIS PAGE</small><b>Introduction</b><span>Licensing</span><span>Payments</span><span>Offers</span><span>FAQ</span>`);
+        case 'article.editorial-callout': return component('pc-callout', `<small>WHAT TO CHECK</small><strong>Never judge an operator on the welcome offer alone.</strong><p>Verify its licence, payment limits and market terms first.</p>`);
+        case 'article.related-reading': return component('pc-reading', `<header><b>Continue reading</b><span>Guides →</span></header><article><small>GUIDE</small><b>Bonus terms explained</b></article><article><small>PAYMENTS</small><b>Withdrawal speed</b></article><article><small>SAFETY</small><b>Play responsibly</b></article>`);
+        case 'author.profile-hero': return component('pc-author-hero', `<i>AM</i><div><small>CASINO REVIEWER</small><strong>Author Name</strong><p>10 years testing gambling sites and player journeys.</p><span>Location · Contact · Methodology</span></div>`);
+        case 'author.scoring-system': return component('pc-author-scoring', `<header><b>How I score casinos</b><span>Methodology ↗</span></header><div><span>Safety</span><i></i><b>30%</b></div><div><span>Payments</span><i></i><b>25%</b></div><div><span>Games</span><i></i><b>25%</b></div><div><span>Value</span><i></i><b>20%</b></div>`);
+        case 'author.byline-card': return component('pc-byline', `<i>AM</i><div><b>Reviewed by Author Name</b><span>Casino specialist · Updated today</span></div><em>View profile →</em>`);
+        case 'methodology.score-hero': return component('pc-method-hero', `<div><small>HOW WE EVALUATE</small><strong>Every score has evidence.</strong><p>Real checks, weighted categories and published standards.</p></div><aside><b>9.1</b><span>Overall score</span></aside>`);
+        case 'methodology.weighted-scorecard': return component('pc-scorecard', `<header><b>Weighted scorecard</b><span>Total 100%</span></header><div><span>Safety</span><i style="--weight:30%"></i><b>30%</b></div><div><span>Payments</span><i style="--weight:25%"></i><b>25%</b></div><div><span>Games</span><i style="--weight:25%"></i><b>25%</b></div><div><span>Value</span><i style="--weight:20%"></i><b>20%</b></div>`);
+        case 'methodology.test-pipeline': return component('pc-pipeline', `<div><b>01</b><span>Check licence and eligibility</span><i>✓</i></div><div><b>02</b><span>Test deposit and payment flow</span><i>✓</i></div><div><b>03</b><span>Assess games and support</span><i>✓</i></div><div><b>04</b><span>Publish evidence and score</span><i>✓</i></div>`);
+        case 'methodology.review-team': return component('pc-review-team', `<header><b>Review desk</b><span>Disclosure</span></header><div><i>AR</i><span><b>Alex</b><small>Payments</small></span><i>MK</i><span><b>Maya</b><small>Games</small></span><i>JL</i><span><b>Jordan</b><small>Safety</small></span></div>`);
+        case 'saferplay.intro': return component('pc-safer-intro', `<small>PLAY FOR ENTERTAINMENT</small><strong>Your play should stay in your control.</strong><p>Free, confidential help is always available.</p>${action('Find support')}`);
+        case 'saferplay.limit-controls': return component('pc-limits', `<header><b>Set your limits</b><span>Account tools</span></header><div><label>Deposit limit <b>€50 / week</b></label><i></i></div><div><label>Session limit <b>1 hour</b></label><i></i></div><div><label>Time out <b>Choose period</b></label><i></i></div>`);
+        case 'saferplay.warning-signs': return component('pc-warnings', `<header><b>Check in with yourself</b><span>Confidential help →</span></header><div>✓ Chasing losses</div><div>✓ Hiding time or spending</div><div>✓ Gambling when upset</div><div>✓ Borrowing to play</div>`);
+        default: return component('pc-empty', `<b>${html(block.title)}</b>`);
+      }
+    };
+
+    const blocks = groups.flatMap(group => group.blocks.map(([id, title, description]) => {
+      const block = { id, title, description, group };
+      return { ...block, profile: profile(block) };
+    }));
+    const groupsContainer = document.querySelector('#block-groups');
+    const sourceList = document.querySelector('#source-list');
+    const dialog = document.querySelector('#block-dialog');
+    const dialogId = document.querySelector('#dialog-id');
+    const dialogTitle = document.querySelector('#dialog-title');
+    const dialogDescription = document.querySelector('#dialog-description');
+    const dialogPreview = document.querySelector('#dialog-preview');
+    const dialogInputs = document.querySelector('#dialog-inputs');
+    const dialogVariants = document.querySelector('#dialog-variants');
+    const dialogPlacement = document.querySelector('#dialog-placement');
+    const dialogSources = document.querySelector('#dialog-sources');
+    const sourcesFor = block => sharedSourceVariants[block.id] || block.group.sources;
+    const tagList = values => values.map(value => `<span class="tag">${html(value)}</span>`).join('');
+    const groupMarkup = group => `<section class="block-group" id="${group.id}" aria-labelledby="${group.id}-title"><div class="group-heading"><div><p class="eyebrow">${String(groups.indexOf(group) + 1).padStart(2, '0')} / ${group.blocks.length} blocks</p><h2 id="${group.id}-title">${html(group.title)}</h2><div class="group-sources">${group.sources.map(source => `<span>${html(source)}</span>`).join('')}</div></div><p>${html(group.description)}</p></div><div class="block-grid">${blocks.filter(block => block.group.id === group.id).map(block => `<article class="block-card"><button type="button" data-block-id="${block.id}" aria-label="Open builder specification for ${html(block.title)}"><div class="mini-preview">${preview(block, 'small')}</div><div class="block-body"><code>${block.id}</code><h3>${html(block.title)}</h3><p>${html(block.description)}</p><div class="block-footer">Open constructor spec <span>${block.profile.kind}</span></div></div></button></article>`).join('')}</div></section>`;
+    const sourceMarkup = group => `<article><h3>${html(group.title)}</h3><p>${group.sources.map(source => `<span class="tag">${html(source)}</span>`).join('')}</p></article>`;
+    const showBlock = block => {
+      dialogId.textContent = block.id;
+      dialogTitle.textContent = block.title;
+      dialogDescription.textContent = block.description;
+      dialogPreview.innerHTML = preview(block, 'large');
+      dialogInputs.innerHTML = tagList(block.profile.inputs);
+      dialogVariants.innerHTML = tagList(block.profile.variants);
+      dialogPlacement.textContent = block.profile.placement;
+      dialogSources.innerHTML = `<b>Source template family:</b> ${sourcesFor(block).map(html).join(' · ')}`;
+      dialog.showModal();
+    };
+
+    groupsContainer.innerHTML = groups.map(groupMarkup).join('');
+    sourceList.innerHTML = groups.map(sourceMarkup).join('');
+    document.querySelector('#block-count').textContent = String(blocks.length);
+    document.addEventListener('click', event => {
+      const card = event.target.closest('[data-block-id]');
+      if (!card) return;
+      const block = blocks.find(item => item.id === card.dataset.blockId);
+      if (block) showBlock(block);
+    });
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  </script>
+</body>
+</html>

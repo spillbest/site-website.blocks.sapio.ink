@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsible Gambling — Risk Gradient</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--serif:'Instrument Serif',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:#f4f1ea;background:#15123a;overflow-x:hidden}
+a{color:inherit}
+section{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 7vw;
+  transition:background 1.2s ease}
+.inner{max-width:1080px;margin:0 auto;width:100%}
+.num{font:400 clamp(46px,7vw,96px) var(--serif);line-height:.8;opacity:.5}
+.zone{font:600 12px var(--sans);letter-spacing:4px;text-transform:uppercase;opacity:.7}
+.display{font:400 clamp(40px,6.4vw,86px)/1.02 var(--serif);letter-spacing:-.5px;margin:0}
+.lede{font:400 clamp(18px,2.1vw,24px)/1.5 var(--sans);max-width:30ch}
+.body{font:400 17px/1.7 var(--sans);opacity:.86;max-width:62ch}
+.it{font-style:italic;font-family:var(--serif);font-size:1.12em}
+.glass{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);
+  border-radius:18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 16px;font-size:15px}
+th{font:600 11px var(--sans);letter-spacing:1.5px;text-transform:uppercase;opacity:.6;border-bottom:1px solid rgba(255,255,255,.18)}
+td{border-bottom:1px solid rgba(255,255,255,.09);opacity:.9}
+td:first-child{font-weight:600;opacity:1}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+/* progress rail */
+.rail{position:fixed;top:50%;right:28px;transform:translateY(-50%);z-index:50;
+  display:flex;flex-direction:column;gap:0;align-items:flex-end}
+.rzone{display:flex;align-items:center;gap:12px;height:46px;cursor:pointer;
+  font:600 11px var(--sans);letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(244,241,234,.4);transition:.4s}
+.rzone .dot{width:9px;height:9px;border-radius:50%;background:rgba(244,241,234,.25);transition:.4s;flex:0 0 auto;order:2}
+.rzone .lbl{opacity:0;transform:translateX(8px);transition:.4s;order:1;white-space:nowrap}
+.rzone.active{color:#fff}
+.rzone.active .dot{transform:scale(1.7);box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.rzone.active .lbl{opacity:1;transform:none}
+.railtrack{position:fixed;top:50%;right:32px;transform:translateY(-50%);width:1px;height:230px;
+  background:linear-gradient(#8b7dff,#c77dff,#ff7a8a,#ffce7a);opacity:.3;z-index:49}
+.scrollcue{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:50;
+  font:600 11px var(--sans);letter-spacing:2px;text-transform:uppercase;opacity:.55;
+  display:flex;flex-direction:column;align-items:center;gap:8px;transition:.5s}
+.scrollcue .ln{width:1px;height:28px;background:currentColor;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.3;transform:scaleY(.5)}50%{opacity:1;transform:scaleY(1)}}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);font:600 12px var(--sans);letter-spacing:.5px}
+.pill{display:inline-block;width:7px;height:7px;border-radius:50%}
+@media(max-width:760px){.rail,.railtrack{display:none}section{padding:100px 8vw}}
+</style></head>
+<body>
+
+<div class="railtrack"></div>
+<nav class="rail" id="rail">
+  <div class="rzone" data-go="s1"><span class="lbl">In control</span><span class="dot"></span></div>
+  <div class="rzone" data-go="s2"><span class="lbl">Limits</span><span class="dot"></span></div>
+  <div class="rzone" data-go="s3"><span class="lbl">Stepping away</span><span class="dot"></span></div>
+  <div class="rzone" data-go="s4"><span class="lbl">Warning signs</span><span class="dot"></span></div>
+  <div class="rzone" data-go="s5"><span class="lbl">Support</span><span class="dot"></span></div>
+  <div class="rzone" data-go="s6"><span class="lbl">Our pledge</span><span class="dot"></span></div>
+</nav>
+<div class="scrollcue" id="cue"><span>Scroll</span><span class="ln"></span></div>
+
+<!-- HERO -->
+<section id="s0" style="background:radial-gradient(120% 90% at 50% 0%,#241a5c 0%,#15123a 60%);min-height:100vh">
+  <div class="inner" style="text-align:center">
+    <div class="chip reveal" style="margin-bottom:30px"><span class="pill" style="background:#b9a8ff"></span>Free · confidential · always available</div>
+    <h1 class="display reveal" style="font-size:clamp(46px,8vw,108px);max-width:16ch;margin:0 auto 26px">Responsible Gambling</h1>
+    <p class="lede reveal" style="max-width:40ch;margin:0 auto 14px;opacity:.85">Tools, limits and where to get help — a scroll through staying in control, and the way back if you slip out of it.</p>
+    <div class="reveal" style="font:600 12px var(--sans);letter-spacing:2px;text-transform:uppercase;opacity:.5;margin-top:28px">By Alex Placeholder · Casino Analyst · Updated 12 June 2026</div>
+  </div>
+</section>
+
+<!-- 01 IN CONTROL -->
+<section id="s1" data-zone="0" style="background:linear-gradient(160deg,#1d1a4e 0%,#272063 100%)">
+  <div class="inner">
+    <div class="reveal num" style="color:#b9a8ff">01</div>
+    <div class="zone reveal" style="color:#b9a8ff;margin:14px 0 22px">In control</div>
+    <h2 class="display reveal" style="max-width:18ch;margin-bottom:30px">It's <span class="it">entertainment</span>, never an income.</h2>
+    <p class="body reveal">Gambling is paid entertainment with a built-in house edge: over time, the expected result of play is a cost, not an income. Treating it that way — a budgeted leisure expense, like a cinema ticket — is the whole foundation of safe play. Everything ahead is free, available at every casino we list, and independent of any deposit or bonus.</p>
+  </div>
+</section>
+
+<!-- 02 LIMITS -->
+<section id="s2" data-zone="1" style="background:linear-gradient(160deg,#2a1a5c 0%,#3d1a64 100%)">
+  <div class="inner">
+    <div class="reveal num" style="color:#d6a8ff">02</div>
+    <div class="zone reveal" style="color:#d6a8ff;margin:14px 0 22px">Setting limits</div>
+    <h2 class="display reveal" style="max-width:20ch;margin-bottom:24px">Decide the ceiling <span class="it">before</span> the first deposit.</h2>
+    <p class="body reveal" style="margin-bottom:34px">All listed operators apply decreases immediately and delay increases by 24–48 hours — a deliberate cooling-off mechanism. Set the deposit limit to what you'd comfortably spend on any other hobby, and never raise it during or right after a session.</p>
+    <div class="glass reveal" style="padding:8px 8px;overflow:auto">
+      <table>
+        <thead><tr><th>Limit</th><th>What it caps</th><th>Periods</th><th>Decrease</th><th>Increase</th></tr></thead>
+        <tbody>
+          <tr><td>Deposit limit</td><td>Money paid in</td><td>Day / week / month</td><td>Immediate</td><td>After 24–48h</td></tr>
+          <tr><td>Loss limit</td><td>Net losses</td><td>Day / week / month</td><td>Immediate</td><td>After 24–48h</td></tr>
+          <tr><td>Wager limit</td><td>Total stakes</td><td>Day / week / month</td><td>Immediate</td><td>After 24–48h</td></tr>
+          <tr><td>Session limit</td><td>Time logged in</td><td>Per session</td><td>Immediate</td><td>After 24h</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 03 STEPPING AWAY -->
+<section id="s3" data-zone="2" style="background:linear-gradient(160deg,#4a1858 0%,#56154c 100%)">
+  <div class="inner">
+    <div class="reveal num" style="color:#ff9ad6">03</div>
+    <div class="zone reveal" style="color:#ff9ad6;margin:14px 0 22px">Stepping away</div>
+    <h2 class="display reveal" style="max-width:18ch;margin-bottom:24px">When you need a door that <span class="it">locks behind you.</span></h2>
+    <p class="body reveal" style="margin-bottom:34px">Self-exclusion closes access for a fixed minimum period and cannot be reversed early. There are two levels — choose the scope that fits.</p>
+    <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+      <div class="glass" style="padding:28px">
+        <div style="font:400 40px var(--serif);color:#ff9ad6;line-height:1;margin-bottom:14px">1</div>
+        <div style="font:700 19px var(--sans);margin-bottom:8px">Operator-level</div>
+        <p style="font:400 15px/1.6 var(--sans);opacity:.85;margin:0">Blocks one casino, set in account settings or via support. Typical periods: 6 months, 1 year, 5 years or permanent.</p>
+      </div>
+      <div class="glass" style="padding:28px">
+        <div style="font:400 40px var(--serif);color:#ff9ad6;line-height:1;margin-bottom:14px">2</div>
+        <div style="font:700 19px var(--sans);margin-bottom:8px">Scheme-level (national)</div>
+        <p style="font:400 15px/1.6 var(--sans);opacity:.85;margin:0">One registration with the national scheme blocks every operator licensed in that jurisdiction at once.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 WARNING SIGNS -->
+<section id="s4" data-zone="3" style="background:linear-gradient(160deg,#66142e 0%,#360f1f 100%)">
+  <div class="inner">
+    <div class="reveal num" style="color:#ff8a94">04</div>
+    <div class="zone reveal" style="color:#ff8a94;margin:14px 0 22px">Warning signs</div>
+    <h2 class="display reveal" style="max-width:16ch;margin-bottom:30px">When play stops <span class="it">being play.</span></h2>
+    <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;margin-bottom:34px">
+      <div style="display:flex;gap:16px;align-items:flex-start"><span style="font:400 28px var(--serif);color:#ff8a94;line-height:1">01</span><span style="font:400 17px/1.45 var(--sans)">Playing with money needed for essentials, or borrowing to play</span></div>
+      <div style="display:flex;gap:16px;align-items:flex-start"><span style="font:400 28px var(--serif);color:#ff8a94;line-height:1">02</span><span style="font:400 17px/1.45 var(--sans)">Chasing losses — raising stakes to win back previous sessions</span></div>
+      <div style="display:flex;gap:16px;align-items:flex-start"><span style="font:400 28px var(--serif);color:#ff8a94;line-height:1">03</span><span style="font:400 17px/1.45 var(--sans)">Hiding the time or money spent from people close to you</span></div>
+      <div style="display:flex;gap:16px;align-items:flex-start"><span style="font:400 28px var(--serif);color:#ff8a94;line-height:1">04</span><span style="font:400 17px/1.45 var(--sans)">Gambling to escape stress, low mood or boredom</span></div>
+      <div style="display:flex;gap:16px;align-items:flex-start"><span style="font:400 28px var(--serif);color:#ff8a94;line-height:1">05</span><span style="font:400 17px/1.45 var(--sans)">Failed attempts to cut down or stop</span></div>
+    </div>
+    <p class="body reveal" style="font-size:19px;opacity:1"><span class="it" style="color:#ffb3bb">If two or more feel familiar</span> — take a self-assessment, or set an immediate time-out while you decide. Both take minutes and are confidential.</p>
+  </div>
+</section>
+
+<!-- 05 SUPPORT -->
+<section id="s5" data-zone="4" style="background:linear-gradient(160deg,#5a3a1a 0%,#6e4a22 100%)">
+  <div class="inner">
+    <div class="reveal num" style="color:#ffce7a">05</div>
+    <div class="zone reveal" style="color:#ffce7a;margin:14px 0 22px">Support</div>
+    <h2 class="display reveal" style="max-width:18ch;margin-bottom:24px">The way back is <span class="it">free, and always open.</span></h2>
+    <p class="body reveal" style="margin-bottom:32px">These services are independent of all casino operators and of this site — free, confidential, and staffed by trained advisers.</p>
+    <div class="reveal" style="display:flex;flex-direction:column;gap:0">
+      <div class="srow" style="display:flex;align-items:baseline;gap:18px;padding:18px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font:600 18px var(--sans);flex:0 0 280px">[National helpline]</span><span style="opacity:.8;font:400 15px var(--sans)">24/7 phone and live chat for players and relatives</span></div>
+      <div class="srow" style="display:flex;align-items:baseline;gap:18px;padding:18px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font:600 18px var(--sans);flex:0 0 280px">[Counselling service]</span><span style="opacity:.8;font:400 15px var(--sans)">Free one-to-one sessions, online and in person</span></div>
+      <div class="srow" style="display:flex;align-items:baseline;gap:18px;padding:18px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font:600 18px var(--sans);flex:0 0 280px">[Self-exclusion scheme]</span><span style="opacity:.8;font:400 15px var(--sans)">Single registration blocking all licensed operators</span></div>
+      <div class="srow" style="display:flex;align-items:baseline;gap:18px;padding:18px 0;border-top:1px solid rgba(255,255,255,.14)"><span style="font:600 18px var(--sans);flex:0 0 280px">[Peer support group]</span><span style="opacity:.8;font:400 15px var(--sans)">Local and online meetings for those affected</span></div>
+      <div class="srow" style="display:flex;align-items:baseline;gap:18px;padding:18px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)"><span style="font:600 18px var(--sans);flex:0 0 280px">[Debt advice service]</span><span style="opacity:.8;font:400 15px var(--sans)">Free guidance when gambling causes money trouble</span></div>
+    </div>
+    <p class="reveal" style="font:400 13px var(--sans);opacity:.6;margin-top:18px">Placeholders — link your market's official organisations (e.g. giocaresponsabile.it · spielen-mit-verantwortung.de).</p>
+  </div>
+</section>
+
+<!-- 06 PLEDGE -->
+<section id="s6" data-zone="0" style="background:linear-gradient(160deg,#1d1a4e 0%,#15123a 100%);min-height:auto;padding-bottom:0">
+  <div class="inner">
+    <div class="reveal num" style="color:#b9a8ff">06</div>
+    <div class="zone reveal" style="color:#b9a8ff;margin:14px 0 22px">Our pledge</div>
+    <h2 class="display reveal" style="max-width:18ch;margin-bottom:30px">Protection is part of <span class="it">every rating we publish.</span></h2>
+    <p class="body reveal" style="margin-bottom:30px">Player protection is 10% of every score — a casino that hides its limit tools cannot reach our list, regardless of its other merits. Concretely, we:</p>
+    <div class="reveal" style="display:grid;gap:0;margin-bottom:60px">
+      <div style="display:flex;gap:18px;padding:15px 0;border-top:1px solid rgba(255,255,255,.12);font:400 17px/1.5 var(--sans)"><span style="opacity:.5;font-family:var(--serif);font-size:20px">01</span>Verify that deposit, loss and session limits exist and decrease immediately</div>
+      <div style="display:flex;gap:18px;padding:15px 0;border-top:1px solid rgba(255,255,255,.12);font:400 17px/1.5 var(--sans)"><span style="opacity:.5;font-family:var(--serif);font-size:20px">02</span>Test that time-outs and self-exclusion cannot be reversed early</div>
+      <div style="display:flex;gap:18px;padding:15px 0;border-top:1px solid rgba(255,255,255,.12);font:400 17px/1.5 var(--sans)"><span style="opacity:.5;font-family:var(--serif);font-size:20px">03</span>Quote wagering requirements and withdrawal caps verbatim, with examples</div>
+      <div style="display:flex;gap:18px;padding:15px 0;border-top:1px solid rgba(255,255,255,.12);font:400 17px/1.5 var(--sans)"><span style="opacity:.5;font-family:var(--serif);font-size:20px">04</span>Keep calls to action descriptive — we link operators for reading, never urgency</div>
+      <div style="display:flex;gap:18px;padding:15px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);font:400 17px/1.5 var(--sans)"><span style="opacity:.5;font-family:var(--serif);font-size:20px">05</span>Display 18+ markup and support links on every page of this site</div>
+    </div>
+
+    <div class="reveal" style="display:flex;gap:20px;align-items:center;margin-bottom:70px">
+      <div style="flex:0 0 64px;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font:400 22px var(--serif)">AP</div>
+      <div>
+        <div style="font:600 18px var(--sans)">Alex Placeholder</div>
+        <div style="font:400 14px var(--sans);opacity:.65">Casino Analyst · responsible-gambling editor — reviewed quarterly</div>
+      </div>
+    </div>
+
+    <footer style="border-top:1px solid rgba(255,255,255,.12);padding:40px 0 50px;text-align:center">
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-bottom:24px">
+        <span style="width:150px;height:46px;border:1px dashed rgba(255,255,255,.2);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:600 11px var(--sans);letter-spacing:1px;opacity:.6">[RG ORG LOGO]</span>
+        <span style="width:150px;height:46px;border:1px dashed rgba(255,255,255,.2);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:600 11px var(--sans);letter-spacing:1px;opacity:.6">[SAFER GAMBLING]</span>
+        <span style="width:150px;height:46px;border:1px dashed rgba(255,255,255,.2);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:600 11px var(--sans);letter-spacing:1px;opacity:.6">[EXCLUSION SCHEME]</span>
+      </div>
+      <p style="max-width:600px;margin:0 auto 18px;font:400 13px/1.65 var(--sans);opacity:.6">For adults 18+ only. Gambling involves risk: never stake money you cannot afford to lose. If gambling is a problem for you or someone close, free confidential help is available — <a href="#" style="color:#ffce7a">responsible gambling support</a>.</p>
+      <div style="font:600 11px var(--sans);letter-spacing:2px;text-transform:uppercase;opacity:.45">© 2026 CasinoGuide (placeholder) · 18+ · Play responsibly</div>
+    </footer>
+  </div>
+</section>
+
+<script>
+// reveal on scroll
+const ro=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// active zone tracking via section in view
+const secIds=['s1','s2','s3','s4','s5','s6'];
+const rzones=[...document.querySelectorAll('.rzone')];
+rzones.forEach(z=>z.addEventListener('click',()=>document.getElementById(z.dataset.go).scrollIntoView()));
+const so=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const i=secIds.indexOf(e.target.id);
+      if(i>=0){rzones.forEach((z,j)=>z.classList.toggle('active',j===i));}
+    }
+  });
+},{threshold:.5});
+secIds.forEach(id=>so.observe(document.getElementById(id)));
+
+// hide scroll cue after first scroll
+addEventListener('scroll',()=>{document.getElementById('cue').style.opacity=scrollY>200?'0':'.55';},{passive:true});
+</script>
+</body></html>

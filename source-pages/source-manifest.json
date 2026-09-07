@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2026-08-18T11:26:19.621Z",
+  "sourceArchive": "Casino Page Templates.zip",
+  "templates": [
+    {
+      "fileName": "About%20Author%20-%20Dashboard.html",
+      "outputFileName": "about-author-dashboard.html"
+    },
+    {
+      "fileName": "About%20Author%20-%20Editorial.html",
+      "outputFileName": "about-author-editorial.html"
+    },
+    {
+      "fileName": "About%20Author%20-%20Gamified.html",
+      "outputFileName": "about-author-gamified.html"
+    },
+    {
+      "fileName": "Aviator-A-Neon-Arcade.html",
+      "outputFileName": "aviator-a-neon-arcade.html"
+    },
+    {
+      "fileName": "Aviator-B-Editorial.html",
+      "outputFileName": "aviator-b-editorial.html"
+    },
+    {
+      "fileName": "Aviator-C-Sportsbook.html",
+      "outputFileName": "aviator-c-sportsbook.html"
+    },
+    {
+      "fileName": "casino-page2.html",
+      "outputFileName": "casino-page2.html"
+    },
+    {
+      "fileName": "casino-page3.html",
+      "outputFileName": "casino-page3.html"
+    },
+    {
+      "fileName": "Casino%20Bonus%20Page%20Prototype.html",
+      "outputFileName": "casino-bonus-page-prototype.html"
+    },
+    {
+      "fileName": "Casino%20Homepage.html",
+      "outputFileName": "casino-homepage.html"
+    },
+    {
+      "fileName": "Casino%20Review%20-%20Editorial%20Light.html",
+      "outputFileName": "casino-review-editorial-light.html"
+    },
+    {
+      "fileName": "Casino%20Review%20-%20Midnight%20Neon.html",
+      "outputFileName": "casino-review-midnight-neon.html"
+    },
+    {
+      "fileName": "Casino%20Review%20Design%20Systems.html",
+      "outputFileName": "casino-review-design-systems.html"
+    },
+    {
+      "fileName": "Casino%20Sportsbook%20(standalone).html",
+      "outputFileName": "casino-sportsbook-standalone-.html"
+    },
+    {
+      "fileName": "Concept%20A%20-%20The%20Honest%20Receipt.html",
+      "outputFileName": "concept-a-the-honest-receipt.html"
+    },
+    {
+      "fileName": "Concept%20B%20-%20Safety%20Console.html",
+      "outputFileName": "concept-b-safety-console.html"
+    },
+    {
+      "fileName": "Concept%20C%20-%20Risk%20Gradient.html",
+      "outputFileName": "concept-c-risk-gradient.html"
+    },
+    {
+      "fileName": "How%20We%20Evaluate%20-%20Dashboard.html",
+      "outputFileName": "how-we-evaluate-dashboard.html"
+    },
+    {
+      "fileName": "How%20We%20Evaluate%20-%20Editorial.html",
+      "outputFileName": "how-we-evaluate-editorial.html"
+    },
+    {
+      "fileName": "Layout%20A%20-%20Comparison%20Grid.html",
+      "outputFileName": "layout-a-comparison-grid.html"
+    },
+    {
+      "fileName": "Layout%20A%20-%20Dense%20Affiliate.html",
+      "outputFileName": "layout-a-dense-affiliate.html"
+    },
+    {
+      "fileName": "Layout%20B%20-%20Comparison%20Tool.html",
+      "outputFileName": "layout-b-comparison-tool.html"
+    },
+    {
+      "fileName": "Layout%20B%20-%20Ranked%20Cards.html",
+      "outputFileName": "layout-b-ranked-cards.html"
+    },
+    {
+      "fileName": "Layout%20C%20-%20Editorial.html",
+      "outputFileName": "layout-c-editorial.html"
+    },
+    {
+      "fileName": "Layout%20C%20-%20Top%203%20Podium.html",
+      "outputFileName": "layout-c-top-3-podium.html"
+    },
+    {
+      "fileName": "payments%20page-2.html",
+      "outputFileName": "payments-page-2.html"
+    },
+    {
+      "fileName": "single-bonus-page.html",
+      "outputFileName": "single-bonus-page.html"
+    }
+  ]
+}

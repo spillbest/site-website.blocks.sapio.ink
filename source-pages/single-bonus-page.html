@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Races — Single Bonus Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f3f2ee;font-family:'Kalam',cursive;color:#2b2b2b}
+  .wf-img{background-image:linear-gradient(45deg,transparent calc(50% - 1.5px),#c6c6c6 50%,transparent calc(50% + 1.5px)),linear-gradient(-45deg,transparent calc(50% - 1.5px),#c6c6c6 50%,transparent calc(50% + 1.5px));background-color:#e9e9e6}
+  .btn{cursor:pointer;user-select:none;transition:transform .1s ease}
+  .btn:active{transform:translateY(1px)}
+  .seg{user-select:none;cursor:pointer}
+  a{color:inherit}
+</style>
+</head>
+<body>
+<div style="min-height:100vh; padding-bottom:40px;">
+
+  <!-- HEADER -->
+  <header style="display:flex; align-items:center; gap:16px; height:62px; padding:0 22px; background:#fff; border-bottom:2.5px solid #2b2b2b;">
+    <div style="width:26px; height:18px; flex:none; display:flex; flex-direction:column; justify-content:space-between; cursor:pointer;">
+      <div style="height:2.5px; background:#2b2b2b; border-radius:2px;"></div>
+      <div style="height:2.5px; background:#2b2b2b; border-radius:2px;"></div>
+      <div style="height:2.5px; background:#2b2b2b; border-radius:2px;"></div>
+    </div>
+    <div style="width:36px; height:36px; flex:none; border:2.5px solid #2b2b2b; border-radius:9px 7px 10px 8px;" class="wf-img"></div>
+    <div style="font-family:'Caveat',cursive; font-size:25px; font-weight:700; letter-spacing:.5px;">STAKE</div>
+    <div style="display:flex; flex:none; border:2.5px solid #2b2b2b; border-radius:22px; overflow:hidden; font-size:14px;">
+      <div class="seg" data-product="Casino" style="padding:7px 18px; font-weight:700; background:#3b6fe0; color:#fff;">Casino</div>
+      <div class="seg" data-product="Sports" style="padding:7px 18px; font-weight:400; background:#fff; color:#2b2b2b;">Sports</div>
+    </div>
+    <div style="flex:1;"></div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <div class="btn" style="padding:8px 16px; border:2.5px solid #2b2b2b; border-radius:22px; font-size:14px; background:#fff;">Sign in</div>
+      <div class="btn" style="padding:8px 16px; border:2.5px solid #2b2b2b; border-radius:22px; font-size:14px; font-weight:700; background:#3b6fe0; color:#fff;">Register</div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div style="max-width:980px; margin:0 auto; padding:18px 24px 0;">
+    <div style="font-size:15px; color:#7a7a76;"><a href="Casino Bonus Page Prototype.html" style="text-decoration:none;">← Promotions</a> &nbsp;/&nbsp; <span style="color:#2b2b2b; font-weight:700;">Stake's Daily Races</span></div>
+  </div>
+
+  <!-- HERO -->
+  <div style="max-width:980px; margin:14px auto 0; padding:0 24px;">
+    <div style="position:relative; border:2.5px solid #2b2b2b; border-radius:16px 14px 16px 14px; overflow:hidden; background:#fff;">
+      <div class="wf-img" style="height:300px; position:relative;">
+        <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.92) 100%);"></div>
+        <div style="position:absolute; top:16px; left:16px; padding:4px 12px; background:#fff; border:2.5px solid #2b2b2b; border-radius:16px; font-size:13px; font-weight:700;">Casino</div>
+        <div style="position:absolute; left:24px; right:24px; bottom:18px;">
+          <div style="font-family:'Caveat',cursive; font-size:58px; font-weight:700; line-height:.95;">Stake's Daily Races</div>
+          <div style="font-size:18px; color:#5b5b57; margin-top:4px;">$100,000 in prizes. Every single day.</div>
+        </div>
+      </div>
+      <div style="padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:16px; border-top:2.5px solid #2b2b2b;">
+        <div style="display:flex; align-items:center; gap:8px; font-size:15px;">
+          <div style="width:15px; height:15px; border:2.5px solid #5b5b57; border-radius:50%;"></div>
+          <span style="color:#5b5b57;">Resets in</span>
+          <span style="font-weight:700;">11 : 24 : 06</span>
+        </div>
+        <div style="flex:1;"></div>
+        <div id="optBtn" class="btn" style="padding:12px 26px; border:2.5px solid #2b2b2b; border-radius:11px; font-weight:700; font-size:16px; background:#3b6fe0; color:#fff;">Opt in &amp; play</div>
+        <div id="howBtn" class="btn" style="padding:12px 22px; border:2.5px solid #2b2b2b; border-radius:11px; font-weight:700; font-size:16px; background:#fff;">How it works</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY FACTS -->
+  <div style="max-width:980px; margin:22px auto 0; padding:0 24px;">
+    <div style="display:flex; flex-wrap:wrap; gap:14px;">
+      
+        <div style="flex:1; min-width:160px; border:2.5px solid #2b2b2b; border-radius:11px; background:#fff; padding:16px 18px;">
+          <div style="font-size:13px; color:#7a7a76; margin-bottom:6px;">Prize Pool</div>
+          <div style="font-family:'Caveat',cursive; font-size:30px; font-weight:700; line-height:1;">$100,000</div>
+        </div>
+        <div style="flex:1; min-width:160px; border:2.5px solid #2b2b2b; border-radius:11px; background:#fff; padding:16px 18px;">
+          <div style="font-size:13px; color:#7a7a76; margin-bottom:6px;">Frequency</div>
+          <div style="font-family:'Caveat',cursive; font-size:30px; font-weight:700; line-height:1;">Every 24h</div>
+        </div>
+        <div style="flex:1; min-width:160px; border:2.5px solid #2b2b2b; border-radius:11px; background:#fff; padding:16px 18px;">
+          <div style="font-size:13px; color:#7a7a76; margin-bottom:6px;">Eligibility</div>
+          <div style="font-family:'Caveat',cursive; font-size:30px; font-weight:700; line-height:1;">All players</div>
+        </div>
+        <div style="flex:1; min-width:160px; border:2.5px solid #2b2b2b; border-radius:11px; background:#fff; padding:16px 18px;">
+          <div style="font-size:13px; color:#7a7a76; margin-bottom:6px;">Game Types</div>
+          <div style="font-family:'Caveat',cursive; font-size:30px; font-weight:700; line-height:1;">Slots · Live</div>
+        </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div id="how" style="max-width:980px; margin:40px auto 0; padding:0 24px;">
+    <div style="font-family:'Caveat',cursive; font-size:36px; font-weight:700; margin-bottom:16px;">How it works</div>
+    <div style="display:flex; flex-wrap:wrap; gap:16px;">
+      
+          <div style="flex:1; min-width:220px; border:2.5px solid #2b2b2b; border-radius:12px 10px 12px 10px; background:#fff; padding:20px 18px; position:relative;">
+            <div style="width:38px; height:38px; border:2.5px solid #2b2b2b; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Caveat',cursive; font-size:24px; font-weight:700; background:#ececff; margin-bottom:12px;">1</div>
+            <div style="font-size:17px; font-weight:700; margin-bottom:6px;">Opt in</div>
+            <div style="font-size:14px; color:#6c6c68; line-height:1.35;">Hit the Opt in button to join today’s race — no deposit required to enrol.</div>
+          </div>
+          <div style="flex:1; min-width:220px; border:2.5px solid #2b2b2b; border-radius:12px 10px 12px 10px; background:#fff; padding:20px 18px; position:relative;">
+            <div style="width:38px; height:38px; border:2.5px solid #2b2b2b; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Caveat',cursive; font-size:24px; font-weight:700; background:#ececff; margin-bottom:12px;">2</div>
+            <div style="font-size:17px; font-weight:700; margin-bottom:6px;">Play &amp; earn points</div>
+            <div style="font-size:14px; color:#6c6c68; line-height:1.35;">Every real-money wager on eligible games earns leaderboard points automatically.</div>
+          </div>
+          <div style="flex:1; min-width:220px; border:2.5px solid #2b2b2b; border-radius:12px 10px 12px 10px; background:#fff; padding:20px 18px; position:relative;">
+            <div style="width:38px; height:38px; border:2.5px solid #2b2b2b; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Caveat',cursive; font-size:24px; font-weight:700; background:#ececff; margin-bottom:12px;">3</div>
+            <div style="font-size:17px; font-weight:700; margin-bottom:6px;">Climb &amp; get paid</div>
+            <div style="font-size:14px; color:#6c6c68; line-height:1.35;">Finish high on the 24-hour leaderboard and prizes drop straight into your balance.</div>
+          </div>
+    </div>
+  </div>
+
+  <!-- ABOUT / PROMOTIONAL CONTENT -->
+  <div style="max-width:980px; margin:40px auto 0; padding:0 24px;">
+    <div style="display:flex; flex-wrap:wrap; gap:28px;">
+      <div style="flex:2; min-width:300px;">
+        <div style="font-family:'Caveat',cursive; font-size:36px; font-weight:700; margin-bottom:14px;">About this promotion</div>
+        <p style="font-size:16px; line-height:1.6; color:#4a4a47; margin-bottom:16px;">Stake’s Daily Races is the fastest way to turn everyday play into real rewards. Every 24 hours a brand-new $100,000 prize pool opens up, and a fresh leaderboard resets at midnight UTC — so there is always another shot at the top.</p>
+        <p style="font-size:16px; line-height:1.6; color:#4a4a47;">There is nothing to deposit just to take part. Opt in, play the games you already love, and watch your points climb in real time. The higher you finish, the bigger the payout — credited instantly, with no wagering on your winnings.</p>
+      </div>
+      <div style="flex:1; min-width:240px; border:2.5px solid #2b2b2b; border-radius:12px; background:#ececff; padding:22px;">
+        <div style="font-size:14px; color:#5b5b57; margin-bottom:8px;">Today's pool</div>
+        <div style="font-family:'Caveat',cursive; font-size:52px; font-weight:700; line-height:.95; margin-bottom:10px;">$100,000</div>
+        <div style="font-size:14px; line-height:1.4; color:#4a4a47;">Split across the top 50 racers. No wagering on winnings — paid straight to your balance.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD PRIZES -->
+  <div style="max-width:980px; margin:40px auto 0; padding:0 24px;">
+    <div style="font-family:'Caveat',cursive; font-size:36px; font-weight:700; margin-bottom:16px;">Prize breakdown</div>
+    <div style="border:2.5px solid #2b2b2b; border-radius:14px; background:#fff; padding:22px 22px; display:flex; flex-direction:column; gap:14px;">
+      
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:78px; flex:none; font-weight:700; font-size:15px;">1st</div>
+            <div style="flex:1; height:18px; border:2.5px solid #2b2b2b; border-radius:9px; background:#fff; overflow:hidden;">
+              <div style="height:100%; width:100%; background:#3b6fe0;"></div>
+            </div>
+            <div style="width:84px; flex:none; text-align:right; font-family:'Caveat',cursive; font-size:24px; font-weight:700;">$30,000</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:78px; flex:none; font-weight:700; font-size:15px;">2nd</div>
+            <div style="flex:1; height:18px; border:2.5px solid #2b2b2b; border-radius:9px; background:#fff; overflow:hidden;">
+              <div style="height:100%; width:62%; background:#3b6fe0;"></div>
+            </div>
+            <div style="width:84px; flex:none; text-align:right; font-family:'Caveat',cursive; font-size:24px; font-weight:700;">$15,000</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:78px; flex:none; font-weight:700; font-size:15px;">3rd</div>
+            <div style="flex:1; height:18px; border:2.5px solid #2b2b2b; border-radius:9px; background:#fff; overflow:hidden;">
+              <div style="height:100%; width:40%; background:#3b6fe0;"></div>
+            </div>
+            <div style="width:84px; flex:none; text-align:right; font-family:'Caveat',cursive; font-size:24px; font-weight:700;">$8,000</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:78px; flex:none; font-weight:700; font-size:15px;">4th</div>
+            <div style="flex:1; height:18px; border:2.5px solid #2b2b2b; border-radius:9px; background:#fff; overflow:hidden;">
+              <div style="height:100%; width:30%; background:#3b6fe0;"></div>
+            </div>
+            <div style="width:84px; flex:none; text-align:right; font-family:'Caveat',cursive; font-size:24px; font-weight:700;">$5,000</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:78px; flex:none; font-weight:700; font-size:15px;">5th – 50th</div>
+            <div style="flex:1; height:18px; border:2.5px solid #2b2b2b; border-radius:9px; background:#fff; overflow:hidden;">
+              <div style="height:100%; width:18%; background:#3b6fe0;"></div>
+            </div>
+            <div style="width:84px; flex:none; text-align:right; font-family:'Caveat',cursive; font-size:24px; font-weight:700;">$1,000</div>
+          </div>
+    </div>
+  </div>
+
+  <!-- TERMS (expandable) -->
+  <div style="max-width:980px; margin:36px auto 0; padding:0 24px;">
+    <div id="termsToggle" class="btn" style="display:flex; align-items:center; justify-content:space-between; border:2.5px solid #2b2b2b; border-radius:12px; background:#fff; padding:16px 20px;">
+      <div style="font-weight:700; font-size:17px;">Terms &amp; conditions</div>
+      <div id="termsChevron" style="width:12px; height:12px; border-right:2.5px solid #2b2b2b; border-bottom:2.5px solid #2b2b2b; transform:rotate(45deg); transition:transform .15s ease;"></div>
+    </div>
+    <div id="termsBody" style="display:none; border:2.5px solid #2b2b2b; border-top:none; border-radius:0 0 12px 12px; background:#fff; padding:8px 20px 18px;">
+      <ul style="font-size:14.5px; color:#4a4a47; padding-left:20px; margin-top:12px;">
+        <li style="margin-bottom:10px; line-height:1.4;">Promotion runs continuously; each daily race resets at 00:00 UTC.</li><li style="margin-bottom:10px; line-height:1.4;">Points accrue on eligible real-money casino wagers only.</li><li style="margin-bottom:10px; line-height:1.4;">Prizes are credited within 24 hours of each race ending.</li><li style="margin-bottom:10px; line-height:1.4;">Winnings from this promotion carry no wagering requirement.</li><li style="margin-bottom:10px; line-height:1.4;">Stake reserves the right to amend or end this promotion at any time.</li><li style="margin-bottom:10px; line-height:1.4;">Available to players aged 18+ where local law permits. Please gamble responsibly.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CTA BAND -->
+  <div style="max-width:980px; margin:40px auto 0; padding:0 24px;">
+    <div style="border:2.5px solid #2b2b2b; border-radius:16px; background:#3b6fe0; color:#fff; padding:30px 26px; display:flex; flex-wrap:wrap; align-items:center; gap:18px;">
+      <div style="flex:1; min-width:240px;">
+        <div style="font-family:'Caveat',cursive; font-size:40px; font-weight:700; line-height:1;">Ready to race?</div>
+        <div style="font-size:16px; opacity:.92; margin-top:6px;">Opt in now and start earning points on your next spin.</div>
+      </div>
+      <div id="ctaBtn" class="btn" style="padding:14px 30px; border:2.5px solid #fff; border-radius:11px; font-weight:700; font-size:17px; background:#fff; color:#3b6fe0;">Opt in &amp; play</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="max-width:980px; margin:54px auto 0; padding:0 24px;">
+    <div style="border-top:2.5px solid #2b2b2b; padding-top:26px;">
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:24px;">
+        
+            <div>
+              <div style="font-weight:700; font-size:15px; margin-bottom:12px;">Casino</div>
+              <div style="height:9px; width:70%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:55%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:80%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:50%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div>
+            </div>
+            <div>
+              <div style="font-weight:700; font-size:15px; margin-bottom:12px;">Sports</div>
+              <div style="height:9px; width:65%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:78%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:52%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:70%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div>
+            </div>
+            <div>
+              <div style="font-weight:700; font-size:15px; margin-bottom:12px;">Support</div>
+              <div style="height:9px; width:75%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:60%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:82%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:58%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div>
+            </div>
+            <div>
+              <div style="font-weight:700; font-size:15px; margin-bottom:12px;">About Us</div>
+              <div style="height:9px; width:68%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:54%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:76%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div>
+            </div>
+            <div>
+              <div style="font-weight:700; font-size:15px; margin-bottom:12px;">Payment Info</div>
+              <div style="height:9px; width:80%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:62%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:70%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div><div style="height:9px; width:55%; background:#cfcfca; border-radius:4px; margin-bottom:9px;"></div>
+            </div>
+      </div>
+      <div style="display:flex; gap:12px; margin-top:26px;">
+        <div style="width:30px; height:30px; border:2.5px solid #2b2b2b; border-radius:7px;" class="wf-img"></div><div style="width:30px; height:30px; border:2.5px solid #2b2b2b; border-radius:7px;" class="wf-img"></div><div style="width:30px; height:30px; border:2.5px solid #2b2b2b; border-radius:7px;" class="wf-img"></div><div style="width:30px; height:30px; border:2.5px solid #2b2b2b; border-radius:7px;" class="wf-img"></div><div style="width:30px; height:30px; border:2.5px solid #2b2b2b; border-radius:7px;" class="wf-img"></div><div style="width:30px; height:30px; border:2.5px solid #2b2b2b; border-radius:7px;" class="wf-img"></div>
+      </div>
+      <div style="margin-top:22px; padding-top:18px; border-top:2px dashed #b8b8b3; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;">
+        <div style="font-size:13px; color:#7a7a76; max-width:560px; line-height:1.4;">© 2026 Stake.com — All Rights Reserved. Owned and operated by Medium Rare N.V. Stake is committed to responsible gambling.</div>
+        <div style="display:flex; gap:10px;">
+          <div style="padding:8px 16px; border:2.5px solid #2b2b2b; border-radius:9px; font-size:14px;">🌐 English</div>
+          <div style="padding:8px 16px; border:2.5px solid #2b2b2b; border-radius:9px; font-size:14px;">1 USDT = $1.00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  var ACCENT='#3b6fe0';
+  // segmented toggle
+  var segs=document.querySelectorAll('.seg');
+  segs.forEach(function(s){s.addEventListener('click',function(){segs.forEach(function(x){var on=x===s;x.style.background=on?ACCENT:'#fff';x.style.color=on?'#fff':'#2b2b2b';x.style.fontWeight=on?700:400;});});});
+
+  // opt-in buttons toggle state
+  function makeOptIn(el){
+    var opted=false;
+    el.addEventListener('click',function(){
+      opted=!opted;
+      el.textContent = opted ? 'Opted in ✓' : 'Opt in & play';
+      el.style.background = opted ? '#1f8a5b' : (el.id==='ctaBtn' ? '#fff' : ACCENT);
+      el.style.color = opted ? '#fff' : (el.id==='ctaBtn' ? ACCENT : '#fff');
+    });
+  }
+  makeOptIn(document.getElementById('optBtn'));
+  ['ctaBtn'].forEach(function(id){var el=document.getElementById(id);el.addEventListener('click',function(){el.textContent='Opted in ✓';el.style.background='#1f8a5b';el.style.color='#fff';});});
+
+  // how it works smooth scroll
+  document.getElementById('howBtn').addEventListener('click',function(){
+    var y=document.getElementById('how').getBoundingClientRect().top+window.pageYOffset-20;
+    window.scrollTo({top:y,behavior:'smooth'});
+  });
+
+  // terms expand/collapse
+  var tBody=document.getElementById('termsBody');
+  var tChev=document.getElementById('termsChevron');
+  var tToggle=document.getElementById('termsToggle');
+  var open=false;
+  tToggle.addEventListener('click',function(){
+    open=!open;
+    tBody.style.display=open?'block':'none';
+    tToggle.style.borderRadius=open?'12px 12px 0 0':'12px';
+    tChev.style.transform=open?'rotate(-135deg)':'rotate(45deg)';
+  });
+</script>
+</body>
+</html>

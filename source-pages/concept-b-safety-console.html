@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsible Gambling — Safety Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e7ecf2; --panel:#ffffff; --panel2:#f3f6fa; --bezel:#d9e1ea;
+  --ink:#152232; --dim:#5d6b7c; --line:#e2e8ef;
+  --blue:#1f63ff; --teal:#0b9fb0; --amber:#e08400; --red:#e23b48; --green:#10a35a;
+  --mono:'Chivo Mono',ui-monospace,monospace; --sans:'Sora',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:
+  radial-gradient(120% 90% at 50% -10%,#f4f7fb 0,var(--bg) 60%);
+  color:var(--ink);font-family:var(--sans);min-height:100vh;
+  padding:28px 20px 60px}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto}
+.led{width:8px;height:8px;border-radius:50%;display:inline-block;box-shadow:0 0 8px currentColor}
+.panel{background:var(--panel);
+  border:1px solid var(--bezel);border-radius:16px;position:relative;
+  box-shadow:0 1px 0 #fff inset,0 10px 26px rgba(31,99,255,.06),0 2px 6px rgba(21,34,50,.05)}
+.screw{position:absolute;width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff,#c4cedb);border:1px solid #d2dbe6}
+.screw::after{content:"";position:absolute;inset:3px 1px;border-top:1px solid #aab6c6}
+.screw.tl{top:9px;left:9px}.screw.tr{top:9px;right:9px}.screw.bl{bottom:9px;left:9px}.screw.br{bottom:9px;right:9px}
+.eyebrow{font:700 11px var(--mono);letter-spacing:2.5px;text-transform:uppercase;color:var(--dim)}
+.readout{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.btn{font:600 13px var(--sans);padding:11px 18px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+.btn.primary:hover{filter:brightness(1.06)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;
+  background:#dde4ec;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#cfe0ff,var(--blue));border:2px solid #fff;cursor:grab;
+  box-shadow:0 0 0 4px rgba(31,99,255,.14),0 4px 10px rgba(21,34,50,.18)}
+input[type=range]::-webkit-slider-thumb:active{cursor:grabbing}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#cfe0ff,var(--blue));border:2px solid #fff;cursor:grab}
+.sw{width:54px;height:30px;border-radius:30px;background:#dde4ec;border:1px solid var(--line);
+  position:relative;cursor:pointer;transition:.2s;flex:0 0 auto}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#cfd8e2);transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:rgba(31,99,255,.85);border-color:var(--blue)}
+.sw.on::after{left:27px;background:#fff}
+.chk{width:24px;height:24px;border-radius:7px;border:1.5px solid #cdd6e0;background:#fff;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;transition:.15s}
+.chk.on{background:var(--amber);border-color:var(--amber)}
+.chk svg{width:14px;height:14px;opacity:0;transition:.15s}
+.chk.on svg{opacity:1}
+.grid{display:grid;gap:16px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;font-size:13px}
+th{font:700 10.5px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line)}
+td{border-bottom:1px solid var(--line);color:var(--dim)}
+td:first-child{color:var(--ink);font-weight:600}
+.tag{font:700 10px var(--mono);letter-spacing:1px;padding:3px 8px;border-radius:5px;text-transform:uppercase}
+@media(max-width:880px){.cols{grid-template-columns:1fr!important}}
+</style></head>
+<body>
+<div class="wrap">
+
+  <!-- Top status bar -->
+  <div class="panel" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px 24px;margin-bottom:18px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="led" style="color:var(--green)"></span>
+      <span style="font:800 18px var(--sans);letter-spacing:-.3px">CASINO<span style="color:var(--blue)">GUIDE</span></span>
+      <span class="eyebrow" style="border-left:1px solid var(--line);padding-left:14px">SAFER-PLAY CONSOLE</span>
+    </div>
+    <div class="readout eyebrow" id="clock" style="color:var(--dim)">SYSTEM READY</div>
+  </div>
+
+  <!-- Hero -->
+  <div class="panel" style="padding:34px 30px;margin-bottom:18px;overflow:hidden">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+      <span class="led" style="color:var(--blue)"></span><span class="eyebrow">Player Protection · Live Controls</span>
+    </div>
+    <h1 style="font:800 40px/1.1 var(--sans);margin:0 0 14px;letter-spacing:-1.2px;max-width:780px">Responsible Gambling — Tools, Limits &amp; Where to Get Help</h1>
+    <p style="font:400 16px/1.6 var(--sans);color:var(--dim);max-width:600px;margin:0">Don't just read about the safeguards — operate them. Every control on this console behaves the way a licensed casino's real tools do. Free, confidential, always on.</p>
+  </div>
+
+  <!-- Row: Intro + Help -->
+  <div class="grid cols" style="grid-template-columns:1.6fr 1fr;margin-bottom:18px">
+    <div class="panel" style="padding:28px">
+      <div class="eyebrow" style="margin-bottom:12px">01 — Module · Why it matters</div>
+      <h2 style="font:700 22px var(--sans);margin:0 0 12px;letter-spacing:-.3px">Entertainment, not income</h2>
+      <p style="font:400 15px/1.65 var(--sans);color:var(--dim);margin:0 0 16px">Gambling is paid entertainment with a built-in house edge: over time the expected result of play is a cost, not an income. Treat it as a budgeted leisure expense — like a cinema ticket — and the rest of this console becomes routine maintenance.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <span class="tag" style="background:rgba(16,163,90,.12);color:var(--green)">● FREE</span>
+        <span class="tag" style="background:rgba(31,99,255,.1);color:var(--blue)">● CONFIDENTIAL</span>
+        <span class="tag" style="background:rgba(224,132,0,.12);color:var(--amber)">● ON EVERY CASINO WE LIST</span>
+      </div>
+    </div>
+    <div class="panel" style="padding:28px;display:flex;flex-direction:column;background:linear-gradient(165deg,#1f63ff 0,#0b46d6 100%);border-color:#1f63ff;color:#fff">
+      <div class="eyebrow" style="color:#bcd0ff;margin-bottom:10px">⦿ Emergency channel</div>
+      <h2 style="font:800 24px/1.2 var(--sans);margin:0 0 10px">Need help right now?</h2>
+      <p style="font:400 14px/1.55 var(--sans);color:#dbe6ff;margin:0 0 20px">One click. No account, no deposit, no judgement. Trained advisers, 24/7.</p>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+        <button class="btn" style="background:#fff;color:var(--blue);border-color:#fff;font-weight:700" onclick="document.getElementById('support').scrollIntoView({behavior:'smooth'})">Find a helpline →</button>
+        <button class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)" onclick="document.getElementById('signs').scrollIntoView({behavior:'smooth'})">Run a self-check</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIMITS console -->
+  <div class="panel" style="padding:30px;margin-bottom:18px">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:22px">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px">02 — Module · Limit controls</div>
+        <h2 style="font:700 22px var(--sans);margin:0;letter-spacing:-.3px">Deposit, Loss &amp; Session Limits</h2>
+      </div>
+      <div class="readout" style="font:700 11px var(--mono);letter-spacing:1px;color:var(--dim)">DRAG TO ADJUST · DECREASE = INSTANT · INCREASE = 24–48H PENDING</div>
+    </div>
+
+    <div class="grid cols" style="grid-template-columns:1fr 1fr">
+      <!-- Deposit slider unit -->
+      <div style="background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:22px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+          <span style="font:600 13px var(--sans);color:var(--dim)">Weekly deposit limit</span>
+          <span class="readout" id="depVal" style="font:700 26px var(--mono);color:var(--blue)">£150</span>
+        </div>
+        <input type="range" id="dep" min="0" max="500" step="10" value="150" oninput="onDep(this.value)">
+        <div class="readout" style="display:flex;justify-content:space-between;font:400 10px var(--mono);color:var(--dim);margin-top:6px"><span>£0</span><span>£500</span></div>
+        <div id="depMsg" class="readout" style="font:500 12px var(--mono);color:var(--dim);margin-top:12px;min-height:18px"></div>
+      </div>
+      <!-- Session slider unit -->
+      <div style="background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:22px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+          <span style="font:600 13px var(--sans);color:var(--dim)">Session time limit</span>
+          <span class="readout" id="sesVal" style="font:700 26px var(--mono);color:var(--teal)">60 min</span>
+        </div>
+        <input type="range" id="ses" min="15" max="240" step="15" value="60" oninput="onSes(this.value)">
+        <div class="readout" style="display:flex;justify-content:space-between;font:400 10px var(--mono);color:var(--dim);margin-top:6px"><span>15m</span><span>4h</span></div>
+        <div id="sesMsg" class="readout" style="font:500 12px var(--mono);color:var(--dim);margin-top:12px;min-height:18px">A reminder interrupts play when reached.</div>
+      </div>
+    </div>
+
+    <div style="overflow:auto;margin-top:18px;border:1px solid var(--line);border-radius:12px">
+      <table>
+        <thead><tr><th>Limit</th><th>What it caps</th><th>Periods</th><th>Decrease</th><th>Increase</th></tr></thead>
+        <tbody>
+          <tr><td>Deposit limit</td><td>Money paid in</td><td>Day / week / month</td><td><span style="color:var(--green)">Immediate</span></td><td>After 24–48h</td></tr>
+          <tr><td>Loss limit</td><td>Net losses</td><td>Day / week / month</td><td><span style="color:var(--green)">Immediate</span></td><td>After 24–48h</td></tr>
+          <tr><td>Wager limit</td><td>Total stakes</td><td>Day / week / month</td><td><span style="color:var(--green)">Immediate</span></td><td>After 24–48h</td></tr>
+          <tr><td>Session limit</td><td>Time logged in</td><td>Per session</td><td><span style="color:var(--green)">Immediate</span></td><td>After 24h</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Self-exclusion switches -->
+  <div class="grid cols" style="grid-template-columns:1fr 1fr;margin-bottom:18px">
+    <div class="panel" style="padding:30px">
+      <div class="eyebrow" style="margin-bottom:10px">03 — Module · Stepping away</div>
+      <h2 style="font:700 22px var(--sans);margin:0 0 6px;letter-spacing:-.3px">Self-Exclusion</h2>
+      <p style="font:400 13.5px/1.5 var(--sans);color:var(--dim);margin:0 0 20px">Closes access for a fixed minimum period and cannot be reversed early. Flip a switch to see its scope.</p>
+
+      <div style="display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)">
+        <div class="sw" id="sw1" onclick="toggleEx('sw1','ex1')"></div>
+        <div style="flex:1"><div style="font:600 14px var(--sans)">Operator-level</div><div style="font:400 12px var(--sans);color:var(--dim)">Blocks this one casino</div></div>
+      </div>
+      <div id="ex1" class="readout" style="display:none;font:500 12px/1.5 var(--mono);color:var(--amber);padding:0 0 14px 70px">▸ ARMED · periods: 6 months / 1yr / 5yr / permanent · no early reversal</div>
+
+      <div style="display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)">
+        <div class="sw" id="sw2" onclick="toggleEx('sw2','ex2')"></div>
+        <div style="flex:1"><div style="font:600 14px var(--sans)">Scheme-level (national)</div><div style="font:400 12px var(--sans);color:var(--dim)">Blocks every licensed operator at once</div></div>
+      </div>
+      <div id="ex2" class="readout" style="display:none;font:500 12px/1.5 var(--mono);color:var(--red);padding:0 0 14px 70px">▸ ARMED · one registration covers all brands in your jurisdiction</div>
+    </div>
+
+    <div class="panel" style="padding:30px">
+      <div class="eyebrow" style="margin-bottom:10px">Comparison readout</div>
+      <h2 style="font:700 22px var(--sans);margin:0 0 16px;letter-spacing:-.3px">Operator vs National</h2>
+      <table>
+        <thead><tr><th>Feature</th><th>Operator</th><th>National</th></tr></thead>
+        <tbody>
+          <tr><td>Coverage</td><td>One brand</td><td><span style="color:var(--green)">All brands</span></td></tr>
+          <tr><td>Min period</td><td>6 months</td><td>6–12 months</td></tr>
+          <tr><td>Early reversal</td><td><span style="color:var(--red)">No</span></td><td><span style="color:var(--red)">No</span></td></tr>
+          <tr><td>Marketing stop</td><td>That brand</td><td><span style="color:var(--green)">All brands</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Warning signs -> risk gauge -->
+  <div class="panel" id="signs" style="padding:30px;margin-bottom:18px">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <div class="eyebrow" style="margin-bottom:10px">04 — Module · Self-check diagnostic</div>
+    <h2 style="font:700 22px var(--sans);margin:0 0 18px;letter-spacing:-.3px">Recognising Problem Gambling</h2>
+    <div class="grid cols" style="grid-template-columns:1.3fr 1fr;align-items:start">
+      <div id="signList"></div>
+      <!-- Gauge -->
+      <div style="background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:26px;text-align:center;position:sticky;top:18px">
+        <div class="eyebrow" style="margin-bottom:18px">Risk indicator</div>
+        <div style="position:relative;width:180px;height:96px;margin:0 auto">
+          <svg viewBox="0 0 180 96" width="180" height="96">
+            <path d="M12 92 A78 78 0 0 1 168 92" fill="none" stroke="#dde4ec" stroke-width="14" stroke-linecap="round"/>
+            <path id="gaugeArc" d="M12 92 A78 78 0 0 1 168 92" fill="none" stroke="var(--green)" stroke-width="14" stroke-linecap="round" stroke-dasharray="245" stroke-dashoffset="245" style="transition:.5s"/>
+          </svg>
+          <div style="position:absolute;left:0;right:0;bottom:2px;text-align:center">
+            <div class="readout" id="riskNum" style="font:700 30px var(--mono);color:var(--green);line-height:1">0</div>
+            <div class="eyebrow" style="font-size:9px">of 5 flags</div>
+          </div>
+        </div>
+        <div id="riskMsg" style="font:600 13px/1.45 var(--sans);color:var(--green);margin-top:18px;min-height:38px">No flags set. Keep play in the entertainment zone.</div>
+        <button class="btn" style="width:100%;margin-top:14px" onclick="resetSigns()">Reset diagnostic</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Support -->
+  <div class="panel" id="support" style="padding:30px;margin-bottom:18px">
+    <div class="eyebrow" style="margin-bottom:10px">05 — Module · Support directory</div>
+    <h2 style="font:700 22px var(--sans);margin:0 0 6px;letter-spacing:-.3px">Support &amp; Helplines</h2>
+    <p style="font:400 13.5px var(--sans);color:var(--dim);margin:0 0 18px">Independent of all operators and of this site. Free and confidential.</p>
+    <div id="helpList" class="grid" style="grid-template-columns:1fr 1fr"></div>
+    <p style="font:400 11.5px var(--sans);color:var(--dim);margin:16px 0 0">Placeholder entries — link your market's official bodies (e.g. giocaresponsabile.it · spielen-mit-verantwortung.de).</p>
+  </div>
+
+  <!-- Pledge + author -->
+  <div class="grid cols" style="grid-template-columns:1.6fr 1fr;margin-bottom:18px">
+    <div class="panel" style="padding:30px">
+      <div class="eyebrow" style="margin-bottom:10px">06 — Module · Our standard</div>
+      <h2 style="font:700 22px var(--sans);margin:0 0 16px;letter-spacing:-.3px">How We Promote Safer Play</h2>
+      <div id="pledgeList" class="grid" style="gap:12px"></div>
+    </div>
+    <div class="panel" style="padding:30px;display:flex;flex-direction:column">
+      <div style="width:60px;height:60px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 20px var(--mono);color:var(--blue);margin-bottom:14px">AP</div>
+      <div style="font:700 18px var(--sans)">Alex Placeholder</div>
+      <div class="eyebrow" style="margin:6px 0 12px">Casino Analyst · RG Editor</div>
+      <p style="font:400 13px/1.55 var(--sans);color:var(--dim);margin:0 0 16px">Reviewed quarterly against regulators' current player-protection requirements.</p>
+      <a href="#" class="btn" style="margin-top:auto;text-align:center">View author profile</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="panel" style="padding:26px 30px;text-align:center">
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:18px">
+      <span style="width:150px;height:46px;border:1px dashed var(--line);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:700 10px var(--mono);letter-spacing:1px;color:var(--dim)">[RG ORG LOGO]</span>
+      <span style="width:150px;height:46px;border:1px dashed var(--line);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:700 10px var(--mono);letter-spacing:1px;color:var(--dim)">[SAFER-GAMBLING]</span>
+      <span style="width:150px;height:46px;border:1px dashed var(--line);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:700 10px var(--mono);letter-spacing:1px;color:var(--dim)">[EXCLUSION SCHEME]</span>
+    </div>
+    <p style="font:400 12px/1.6 var(--sans);color:var(--dim);max-width:640px;margin:0 auto 14px">For adults 18+ only. Gambling involves risk: never stake money you cannot afford to lose. If gambling is a problem for you or someone close, free confidential help is available — <a href="#">responsible gambling support</a>.</p>
+    <div class="eyebrow">© 2026 CASINOGUIDE (PLACEHOLDER) · 18+ · PLAY RESPONSIBLY</div>
+  </div>
+
+</div>
+
+<script>
+const signs=[
+ 'Playing with money needed for essentials, or borrowing to play',
+ 'Chasing losses — raising stakes to win back previous sessions',
+ 'Hiding the time or money spent from people close to you',
+ 'Gambling to escape stress, low mood or boredom',
+ 'Failed attempts to cut down or stop'];
+const helplines=[
+ ['[National helpline]','24/7 phone and live chat for players and relatives'],
+ ['[Counselling service]','Free one-to-one sessions, online and in person'],
+ ['[Self-exclusion scheme]','Single registration blocking all licensed operators'],
+ ['[Peer support group]','Local and online meetings for those affected'],
+ ['[Debt advice service]','Free guidance when gambling causes money trouble']];
+const pledge=[
+ 'Verify that deposit, loss and session limits exist and decrease immediately',
+ 'Test that time-outs and self-exclusion cannot be reversed early',
+ 'Quote wagering requirements and withdrawal caps verbatim, with examples',
+ 'Keep calls to action descriptive — we link operators for reading, never urgency',
+ 'Display 18+ markup and support links on every page of this site'];
+
+let depPrev=150;
+function onDep(v){
+  v=+v; document.getElementById('depVal').textContent='£'+v;
+  const m=document.getElementById('depMsg');
+  if(v<depPrev){m.textContent='▾ Decrease — applies immediately.';m.style.color='var(--green)';}
+  else if(v>depPrev){m.textContent='▴ Increase — pending 24–48h cooling-off.';m.style.color='var(--amber)';}
+  else{m.textContent='';}
+  depPrev=v;
+}
+function onSes(v){
+  v=+v; const h=Math.floor(v/60),mm=v%60;
+  document.getElementById('sesVal').textContent=(h?h+'h ':'')+(mm?mm+'m':(h?'':'0m'));
+  document.getElementById('sesMsg').textContent='A reminder interrupts play at '+((h?h+'h ':'')+(mm?mm+'m':(h?'':'')))+'.';
+}
+function toggleEx(sw,panel){
+  const s=document.getElementById(sw), p=document.getElementById(panel);
+  s.classList.toggle('on'); p.style.display=s.classList.contains('on')?'block':'none';
+}
+const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>';
+const state=Array(signs.length).fill(false);
+function renderSigns(){
+  document.getElementById('signList').innerHTML=signs.map((s,i)=>
+   '<div style="display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)" onclick="flip('+i+')">'+
+   '<div class="chk'+(state[i]?' on':'')+'" id="chk'+i+'">'+CHK+'</div>'+
+   '<span style="font:500 14.5px/1.5 var(--sans);color:'+(state[i]?'var(--ink)':'var(--dim)')+';cursor:pointer">'+s+'</span></div>').join('');
+}
+function flip(i){state[i]=!state[i];renderSigns();updateGauge();}
+function resetSigns(){for(let i=0;i<state.length;i++)state[i]=false;renderSigns();updateGauge();}
+function updateGauge(){
+  const n=state.filter(Boolean).length;
+  document.getElementById('riskNum').textContent=n;
+  const frac=n/5, off=245-245*frac;
+  const arc=document.getElementById('gaugeArc');
+  arc.style.strokeDashoffset=off;
+  const col=n===0?'var(--green)':n<=1?'var(--green)':n<=2?'var(--amber)':'var(--red)';
+  arc.style.stroke=col; document.getElementById('riskNum').style.color=col;
+  const msg=document.getElementById('riskMsg'); msg.style.color=col;
+  const txt=['No flags set. Keep play in the entertainment zone.',
+   'One flag. Worth a pause — set a deposit limit and watch it.',
+   'Two flags. Take a self-assessment or set an immediate time-out.',
+   'Three flags. Consider self-exclusion and talk to a helpline below.',
+   'Four flags. Reach out now — support is free and confidential.',
+   'Five flags. Please contact a helpline today. You are not alone.'];
+  msg.textContent=txt[n];
+}
+document.getElementById('helpList').innerHTML=helplines.map(h=>
+ '<div style="background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px">'+
+ '<div style="display:flex;align-items:center;gap:8px"><span class="led" style="color:var(--green)"></span><span style="font:700 14px var(--sans)">'+h[0]+'</span></div>'+
+ '<div style="font:400 12.5px/1.5 var(--sans);color:var(--dim);flex:1">'+h[1]+'</div>'+
+ '<a href="#" class="btn" style="text-align:center;padding:8px">Open channel</a></div>').join('');
+document.getElementById('pledgeList').innerHTML=pledge.map((p,i)=>
+ '<div style="display:flex;gap:14px;align-items:flex-start"><span class="readout" style="font:700 12px var(--mono);color:var(--blue);flex:0 0 24px">'+String(i+1).padStart(2,'0')+'</span>'+
+ '<span style="font:400 14px/1.5 var(--sans);color:var(--dim)">'+p+'</span></div>').join('');
+function tick(){const d=new Date();const p=n=>String(n).padStart(2,'0');
+ document.getElementById('clock').textContent='● LIVE · '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
+setInterval(tick,1000);tick();
+renderSigns();updateGauge();onSes(60);
+</script>
+</body></html>
